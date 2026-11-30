@@ -1,0 +1,3616 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>DSRT Chat — Conversational Intelligence | DSRT AI</title>
+
+    <meta
+      name="description"
+      content="Explore DSRT Chat, a conversational intelligence workspace designed for document interaction, amplified execution, contextual understanding and professional productivity."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.dsrtai.com/products/dsrt-chat/" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="DSRT Chat — Intelligence that works with you."
+    />
+    <meta
+      property="og:description"
+      content="Conversational intelligence powered by DSRT AI's intelligence amplification technology."
+    />
+    <meta
+      property="og:url"
+      content="https://www.dsrtai.com/products/dsrt-chat/"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Lexend Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (Schema.org SoftwareApplication) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "DSRT Chat",
+        "description": "A conversational intelligence workspace designed for document interaction, contextual understanding, amplified execution and professional productivity.",
+        "url": "https://www.dsrtai.com/products/dsrt-chat/",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Conversational Intelligence",
+        "provider": {
+          "@type": "Organization",
+          "name": "DSRT AI",
+          "url": "https://www.dsrtai.com/"
+        }
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg-dark: #080808;
+        --bg-matte: #0e0e0e;
+        --bg-nav: #232323;
+        --bg-interface: #151515;
+        --bg-editorial: #f6f6f4;
+        --bg-doc: #efefec;
+        --white: #ffffff;
+        --data-blue: #769ab8;
+        --chat-blue: #91aec8;
+        --validated: #8daf9e;
+        --uncertainty: #b4a185;
+        --border-dark: rgba(255, 255, 255, 0.09);
+        --border-light: #e2e2de;
+        --radius-ui: 14px;
+        --radius-btn: 7px;
+        --nav-h: 68px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-family:
+          "Lexend",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        scroll-behavior: smooth;
+        background: var(--bg-dark);
+        color: var(--white);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      body {
+        min-width: 320px;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea {
+        font-family: inherit;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 3.5vw, 56px);
+      }
+
+      .editorial-container {
+        width: 100%;
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 3.5vw, 48px);
+      }
+
+      .section-pad {
+        padding: clamp(76px, 9vw, 148px) 0;
+      }
+
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 400;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .hero-h1 {
+        font-size: clamp(2.5rem, 6.2vw, 5.5rem);
+        font-weight: 500;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+
+      .section-h2 {
+        font-size: clamp(2rem, 4.1vw, 3.5rem);
+        font-weight: 500;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+      }
+
+      .secondary-h3 {
+        font-size: clamp(1.35rem, 2.3vw, 2.1rem);
+        font-weight: 500;
+        line-height: 1.22;
+        letter-spacing: -0.02em;
+      }
+
+      .body-copy {
+        font-size: clamp(1rem, 1.15vw, 1.125rem);
+        font-weight: 300;
+        line-height: 1.68;
+      }
+
+      .caption {
+        font-size: 12.5px;
+        font-weight: 300;
+        color: #8a8a8a;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: var(--radius-btn);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 180ms ease,
+          color 180ms ease,
+          border-color 180ms ease;
+        border: 1px solid transparent;
+      }
+
+      .btn-primary {
+        background: var(--white);
+        color: var(--bg-dark);
+      }
+      .btn-primary:hover {
+        background: #e5e5e5;
+      }
+
+      .btn-secondary {
+        background: var(--bg-interface);
+        color: var(--white);
+        border-color: rgba(255, 255, 255, 0.18);
+        font-weight: 400;
+      }
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      /* Global Navbar (#232323) */
+      #global-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--nav-h);
+        background: var(--bg-nav);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        z-index: 100;
+      }
+
+      .nav-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .brand-link img {
+        width: 28px;
+        height: 28px;
+        object-fit: contain;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-item {
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.84);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          background 160ms ease,
+          color 160ms ease;
+      }
+      .nav-item:hover,
+      .nav-item[aria-expanded="true"] {
+        background: rgba(255, 255, 255, 0.09);
+        color: #fff;
+      }
+
+      .mobile-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #fff;
+        padding: 7px 11px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      /* White Mega-Menu */
+      #mega-menu {
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        background: var(--white);
+        color: var(--bg-dark);
+        border-bottom: 1px solid var(--border-light);
+        box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
+        opacity: 0;
+        transform: translateY(-8px);
+        pointer-events: none;
+        visibility: hidden;
+        transition:
+          opacity 190ms ease,
+          transform 190ms ease,
+          visibility 190ms;
+      }
+      #mega-menu.open {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+        visibility: visible;
+      }
+
+      .mega-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1.1fr 1fr;
+        gap: 32px;
+        padding: 32px 0;
+      }
+
+      .mega-link {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 9px;
+        transition: background 150ms ease;
+      }
+      .mega-link:hover {
+        background: var(--bg-editorial);
+      }
+
+      /* Sticky Product Subnav */
+      #product-navigation {
+        position: fixed;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        height: 44px;
+        background: rgba(21, 21, 21, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-dark);
+        z-index: 90;
+        opacity: 0;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition:
+          opacity 200ms ease,
+          transform 200ms ease;
+      }
+      #product-navigation.visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .subnav-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .subnav-inner::-webkit-scrollbar {
+        display: none;
+      }
+
+      .subnav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .subnav-links a {
+        font-size: 12.5px;
+        font-weight: 300;
+        padding: 4px 10px;
+        border-radius: 6px;
+        color: rgba(255, 255, 255, 0.68);
+      }
+      .subnav-links a.active,
+      .subnav-links a:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.12);
+        font-weight: 500;
+      }
+
+      /* Grids & Cards */
+      .editorial-split {
+        display: grid;
+        grid-template-columns: 5fr 7fr;
+        gap: 48px;
+        align-items: start;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+      }
+
+      .ui-window {
+        background: var(--bg-interface);
+        border: 1px solid var(--border-dark);
+        border-radius: var(--radius-ui);
+        overflow: hidden;
+      }
+
+      .pill-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 5px;
+        border-radius: 9px;
+        background: #181818;
+        border: 1px solid var(--border-dark);
+      }
+
+      .pill-btn {
+        padding: 8px 15px;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: #bdbdbd;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 180ms ease;
+      }
+      .pill-btn.active {
+        background: #fff;
+        color: #080808;
+        font-weight: 500;
+      }
+
+      /* Hero */
+      #hero {
+        padding-top: 136px;
+        padding-bottom: 96px;
+        min-height: 90vh;
+        background-color: var(--bg-dark);
+        background-image: var(--dsrt-original-hero-bg, none);
+        background-position: center top;
+        background-size: cover;
+        background-repeat: no-repeat;
+        border-bottom: 1px solid var(--border-dark);
+      }
+
+      .hero-workspace {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        min-height: 430px;
+      }
+
+      .doc-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .matrix-layout {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+
+      table.dsrt-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      table.dsrt-table th,
+      table.dsrt-table td {
+        padding: 10px 8px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        text-align: left;
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 1024px) {
+        .nav-links {
+          display: none;
+        }
+        .mobile-toggle {
+          display: inline-flex;
+        }
+        .editorial-split,
+        .doc-split,
+        .matrix-layout,
+        .mega-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .grid-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid-3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .hero-workspace {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .grid-4,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+        .hero-cta-row {
+          flex-direction: column;
+          width: 100%;
+        }
+        .hero-cta-row .btn {
+          width: 100%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- =====================================================================
+       GLOBAL NAVBAR
+  ===================================================================== -->
+    <header id="global-navbar">
+      <div class="container nav-inner">
+        <a href="#hero" class="brand-link" aria-label="DSRT AI">
+          <img src="assets/DSRT logo.png" alt="DSRT AI" />
+          <span>DSRT AI</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Global Navigation">
+          <button
+            type="button"
+            id="mega-trigger"
+            class="nav-item"
+            aria-expanded="false"
+            aria-controls="mega-menu"
+          >
+            Features ▾
+          </button>
+          <a href="#access-options" class="nav-item">Pricing</a>
+          <a href="#underlying-technology" class="nav-item">Developers</a>
+          <a href="#intelligence-evaluation" class="nav-item">DSRT Labs</a>
+          <a href="#frequently-asked-questions" class="nav-item">Learn</a>
+        </nav>
+
+        <div style="display: flex; align-items: center; gap: 10px">
+          <a
+            href="#access-options"
+            class="btn btn-primary"
+            style="padding: 8px 16px; font-size: 13px"
+            >Get access</a
+          >
+          <button
+            type="button"
+            id="mobile-menu-btn"
+            class="mobile-toggle"
+            aria-label="Toggle Menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <!-- White Expandable Mega-Menu -->
+      <div id="mega-menu" role="region" aria-label="Products and Technology">
+        <div class="container mega-grid">
+          <div>
+            <div class="eyebrow" style="color: #666">PRODUCTS</div>
+            <a href="#hero" class="mega-link">
+              <strong style="font-weight: 500">DSRT Chat</strong>
+              <div style="font-size: 13px; color: #555; font-weight: 300">
+                Conversational intelligence
+              </div>
+            </a>
+            <a href="#underlying-technology" class="mega-link">
+              <strong style="font-weight: 500">Coco</strong>
+              <div style="font-size: 13px; color: #555; font-weight: 300">
+                Software engineering intelligence
+              </div>
+            </a>
+            <a href="#structured-outputs" class="mega-link">
+              <strong style="font-weight: 500">Work Mode</strong>
+              <div style="font-size: 13px; color: #555; font-weight: 300">
+                Sustained professional execution
+              </div>
+            </a>
+            <a href="#intelligence-evaluation" class="mega-link">
+              <strong style="font-weight: 500">War Mode</strong>
+              <div style="font-size: 13px; color: #555; font-weight: 300">
+                Comparative execution and evaluation
+              </div>
+            </a>
+          </div>
+
+          <div>
+            <div class="eyebrow" style="color: #666">TECHNOLOGY</div>
+            <a href="#underlying-technology" class="mega-link"
+              ><strong style="font-weight: 500">LLM Amplification</strong></a
+            >
+            <a href="#underlying-technology" class="mega-link"
+              ><strong style="font-weight: 500">Noitra V4</strong></a
+            >
+            <a href="#context-intelligence" class="mega-link"
+              ><strong style="font-weight: 500">Context Intelligence</strong></a
+            >
+            <a href="#computational-efficiency" class="mega-link"
+              ><strong style="font-weight: 500">PTIS</strong></a
+            >
+          </div>
+
+          <div
+            style="
+              background: #151515;
+              color: #fff;
+              padding: 20px;
+              border-radius: 12px;
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+            "
+          >
+            <div>
+              <div class="eyebrow" style="color: var(--chat-blue)">
+                DSRT CHAT
+              </div>
+              <div style="font-size: 18px; font-weight: 500">
+                Intelligence for your everyday work
+              </div>
+              <p
+                style="
+                  font-size: 13px;
+                  color: #aaa;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Research, document interaction and sustained task continuity.
+              </p>
+            </div>
+            <a
+              href="#product-experience"
+              class="btn btn-primary"
+              style="margin-top: 16px; width: 100%"
+              >Explore DSRT Chat</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- ===================================================================
+         SECTION 01 — HERO
+    =================================================================== -->
+      <section id="hero">
+        <div class="container">
+          <div style="max-width: 920px; margin: 0 auto; text-align: center">
+            <div class="eyebrow" style="color: var(--chat-blue)">
+              DSRT AI / PRODUCTS
+            </div>
+            <h1 class="hero-h1">Intelligence that works with you.</h1>
+            <p
+              class="body-copy"
+              style="color: #d4d4d4; max-width: 760px; margin: 24px auto 0"
+            >
+              DSRT Chat brings amplified intelligence into a conversational
+              workspace designed for research, analysis, problem-solving,
+              document interaction and the work that moves between them.
+            </p>
+            <p
+              class="body-copy"
+              style="
+                color: #9e9e9e;
+                max-width: 720px;
+                margin: 14px auto 0;
+                font-size: 16px;
+              "
+            >
+              Understand complex information. Develop ideas. Examine documents.
+              Carry work forward with context that remains relevant to your
+              objectives.
+            </p>
+
+            <div
+              class="hero-cta-row"
+              style="
+                display: flex;
+                justify-content: center;
+                gap: 14px;
+                margin-top: 32px;
+              "
+            >
+              <a href="#access-options" class="btn btn-primary"
+                >Get access to DSRT Chat</a
+              >
+              <a href="#product-experience" class="btn btn-secondary"
+                >Explore capabilities</a
+              >
+            </div>
+
+            <p class="caption" style="margin-top: 16px">
+              Powered by DSRT AI's intelligence amplification technology.
+            </p>
+          </div>
+
+          <!-- Emerging DSRT Chat Software Window -->
+          <div
+            class="ui-window"
+            style="
+              max-width: 1200px;
+              margin: 52px auto 0;
+              box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
+            "
+          >
+            <div
+              style="
+                padding: 11px 18px;
+                background: #1b1b1b;
+                border-bottom: 1px solid var(--border-dark);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 10px;
+                  font-size: 13px;
+                "
+              >
+                <img
+                  src="assets/DSRT logo.png"
+                  alt=""
+                  style="width: 16px; height: 16px"
+                />
+                <strong>DSRT Chat</strong>
+                <span style="color: #777"
+                  >— From a single question to sustained, meaningful work.</span
+                >
+              </div>
+              <span style="font-size: 11.5px; color: var(--chat-blue)"
+                >Amplified intelligence</span
+              >
+            </div>
+
+            <div class="hero-workspace">
+              <aside
+                style="
+                  background: #111;
+                  padding: 16px;
+                  border-right: 1px solid var(--border-dark);
+                  font-size: 13px;
+                "
+              >
+                <div
+                  style="
+                    padding: 8px 12px;
+                    background: rgba(255, 255, 255, 0.07);
+                    border-radius: 7px;
+                    margin-bottom: 8px;
+                    display: flex;
+                    justify-content: space-between;
+                  "
+                >
+                  <span>New conversation</span>
+                  <span style="color: #888; font-size: 11px">New chat</span>
+                </div>
+                <div
+                  style="
+                    padding: 7px 12px;
+                    background: #181818;
+                    border-radius: 7px;
+                    color: #888;
+                    font-size: 12px;
+                    margin-bottom: 18px;
+                  "
+                >
+                  Search conversations
+                </div>
+                <div class="eyebrow" style="font-size: 10.5px; color: #666">
+                  WORKSPACE
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    gap: 4px;
+                    color: #bbb;
+                    margin-bottom: 16px;
+                  "
+                >
+                  <div
+                    style="
+                      padding: 6px 8px;
+                      border-radius: 6px;
+                      background: rgba(118, 154, 184, 0.14);
+                      color: #fff;
+                    "
+                  >
+                    Market research
+                  </div>
+                  <div style="padding: 6px 8px">Financial analysis</div>
+                  <div style="padding: 6px 8px">Technical documents</div>
+                </div>
+                <div class="eyebrow" style="font-size: 10.5px; color: #666">
+                  RECENT
+                </div>
+                <div style="display: grid; gap: 4px; color: #999">
+                  <div style="padding: 6px 8px">Quarterly performance</div>
+                  <div style="padding: 6px 8px">Product strategy</div>
+                </div>
+              </aside>
+
+              <div
+                style="
+                  padding: 24px;
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: space-between;
+                  gap: 20px;
+                "
+              >
+                <div>
+                  <h2
+                    style="
+                      font-size: 20px;
+                      font-weight: 500;
+                      margin-bottom: 14px;
+                    "
+                  >
+                    What are we working on?
+                  </h2>
+                  <div
+                    id="hero-request-box"
+                    style="
+                      background: #1e1e1e;
+                      border: 1px solid var(--border-dark);
+                      border-radius: 10px;
+                      padding: 14px;
+                      margin-bottom: 14px;
+                    "
+                  >
+                    <div
+                      style="
+                        font-size: 11px;
+                        color: var(--chat-blue);
+                        margin-bottom: 4px;
+                      "
+                    >
+                      Sample request
+                    </div>
+                    <p
+                      id="hero-q-text"
+                      style="font-size: 14px; font-weight: 300"
+                    >
+                      Examine the Q4 financial report alongside our operating
+                      plan and identify margin expansion drivers.
+                    </p>
+                  </div>
+                  <div
+                    style="
+                      background: #101010;
+                      border: 1px solid var(--border-dark);
+                      border-radius: 10px;
+                      padding: 16px;
+                    "
+                  >
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--validated);
+                        margin-bottom: 6px;
+                      "
+                    >
+                      DSRT AI · Structured response
+                    </div>
+                    <p
+                      id="hero-a-text"
+                      style="
+                        font-size: 13.5px;
+                        color: #d4d4d4;
+                        font-weight: 300;
+                      "
+                    >
+                      Operating profit increased 50% YoY to $1.8M (34.6%
+                      margin), supported by enterprise tier expansion and
+                      disciplined unit compute expenditure.
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  style="
+                    background: #1b1b1b;
+                    border: 1px solid var(--border-dark);
+                    border-radius: 10px;
+                    padding: 12px;
+                  "
+                >
+                  <div
+                    style="font-size: 13px; color: #888; margin-bottom: 10px"
+                  >
+                    Ask a question, explore information or start a task...
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+                    <button
+                      type="button"
+                      class="pill-btn active hero-chip"
+                      data-mode="doc"
+                    >
+                      Analyze a document
+                    </button>
+                    <button
+                      type="button"
+                      class="pill-btn hero-chip"
+                      data-mode="res"
+                    >
+                      Research a topic
+                    </button>
+                    <button
+                      type="button"
+                      class="pill-btn hero-chip"
+                      data-mode="str"
+                    >
+                      Develop a strategy
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption" style="max-width: 1200px; margin: 10px auto 0">
+            Proposed DSRT Chat interface composition.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         STICKY PRODUCT NAVIGATION
+    =================================================================== -->
+      <nav id="product-navigation" aria-label="DSRT Chat Navigation">
+        <div class="container subnav-inner">
+          <strong style="font-size: 13px; font-weight: 500; white-space: nowrap"
+            >DSRT Chat —</strong
+          >
+          <div class="subnav-links">
+            <a href="#product-philosophy">Overview</a>
+            <a href="#product-experience">Capabilities</a>
+            <a href="#document-intelligence">Documents</a>
+            <a href="#context-intelligence">Intelligence</a>
+            <a href="#professional-applications">Applications</a>
+            <a href="#access-options">Access</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- ===================================================================
+         SECTION 02 — PRODUCT PHILOSOPHY (White)
+    =================================================================== -->
+      <section
+        id="product-philosophy"
+        class="section-pad"
+        style="
+          background: #fff;
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="editorial-split">
+            <div>
+              <div class="eyebrow" style="color: #666">
+                02 / PRODUCT PHILOSOPHY
+              </div>
+              <h2 class="section-h2">More than a conversation.</h2>
+            </div>
+            <div
+              class="body-copy"
+              style="color: #333; display: grid; gap: 14px"
+            >
+              <p style="color: #080808; font-weight: 400">
+                A conversation is often where work begins, but it is rarely
+                where work ends.
+              </p>
+              <p>
+                A question becomes an investigation. An investigation becomes an
+                analysis. An analysis becomes a decision, a document or a new
+                set of requirements.
+              </p>
+              <p>DSRT Chat is designed around this continuity.</p>
+              <p>
+                By combining a conversational interface with intelligence
+                amplification, contextual understanding and task-aware
+                execution, DSRT Chat provides a foundation for working with
+                information throughout the lifecycle of a task.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-4" style="margin-top: 56px">
+            <div style="border-top: 1px solid #d4d4d0; padding-top: 18px">
+              <h3 style="font-size: 19px; font-weight: 500">Understand</h3>
+              <p
+                style="
+                  font-size: 14.5px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Express requirements naturally, explore complex questions and
+                develop a clearer understanding of information.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #d4d4d0; padding-top: 18px">
+              <h3 style="font-size: 19px; font-weight: 500">Reason</h3>
+              <p
+                style="
+                  font-size: 14.5px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Examine alternatives, connect relevant information and approach
+                problems with structured reasoning.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #d4d4d0; padding-top: 18px">
+              <h3 style="font-size: 19px; font-weight: 500">Develop</h3>
+              <p
+                style="
+                  font-size: 14.5px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Transform initial ideas into structured analyses, documents,
+                plans and professional outputs.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #d4d4d0; padding-top: 18px">
+              <h3 style="font-size: 19px; font-weight: 500">Refine</h3>
+              <p
+                style="
+                  font-size: 14.5px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Continue working on results, introduce new requirements and
+                examine the quality of completed work.
+              </p>
+            </div>
+          </div>
+
+          <!-- Evolution of Work SVG -->
+          <div
+            style="
+              margin-top: 64px;
+              background: #080808;
+              color: #fff;
+              border-radius: 14px;
+              padding: 32px;
+            "
+          >
+            <div class="eyebrow" style="color: #a3a3a3">
+              DSRT CHAT / WORK DEVELOPMENT
+            </div>
+            <div style="overflow-x: auto">
+              <svg
+                id="svg-work-evolution"
+                viewBox="0 0 1000 320"
+                style="width: 100%; min-width: 540px; height: auto"
+                role="img"
+                aria-label="One conversation expanding across Question, Understanding, Development, Refinement and Output"
+              ></svg>
+            </div>
+            <h3 style="font-size: 22px; font-weight: 500; margin-top: 14px">
+              One conversation. Expanding possibilities.
+            </h3>
+            <p class="caption" style="margin-top: 4px">
+              Conceptual representation of increasing task structure, rather
+              than measured computational activity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 03 — PRODUCT EXPERIENCE (Matte Black)
+    =================================================================== -->
+      <section
+        id="product-experience"
+        class="section-pad"
+        style="
+          background: var(--bg-matte);
+          border-bottom: 1px solid var(--border-dark);
+        "
+      >
+        <div class="editorial-container">
+          <div style="max-width: 760px">
+            <div class="eyebrow" style="color: var(--chat-blue)">
+              03 / EXPERIENCE DSRT CHAT
+            </div>
+            <h2 class="section-h2">A workspace built around your work.</h2>
+            <p class="body-copy" style="color: #ccc; margin-top: 18px">
+              From quick questions to complex professional assignments, DSRT
+              Chat is designed to adapt to the nature of the task rather than
+              requiring every task to follow the same interaction pattern.
+            </p>
+          </div>
+
+          <div
+            style="
+              margin-top: 36px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              flex-wrap: wrap;
+              gap: 12px;
+            "
+          >
+            <div class="pill-tabs" role="tablist">
+              <button
+                type="button"
+                class="pill-btn active exp-tab"
+                data-exp="analysis"
+              >
+                Analysis
+              </button>
+              <button
+                type="button"
+                class="pill-btn exp-tab"
+                data-exp="research"
+              >
+                Research
+              </button>
+              <button type="button" class="pill-btn exp-tab" data-exp="writing">
+                Writing
+              </button>
+              <button
+                type="button"
+                class="pill-btn exp-tab"
+                data-exp="learning"
+              >
+                Learning
+              </button>
+            </div>
+            <button
+              type="button"
+              id="exp-skip-btn"
+              class="pill-btn"
+              style="border: 1px solid var(--border-dark); display: none"
+            >
+              Skip sequence
+            </button>
+          </div>
+
+          <div class="ui-window" style="margin-top: 18px; padding: 24px">
+            <div
+              style="
+                font-size: 12px;
+                color: var(--chat-blue);
+                margin-bottom: 12px;
+              "
+            >
+              DSRT Chat — Workspace · Amplified execution
+            </div>
+            <div
+              id="exp-prompt"
+              style="
+                background: #1e1e1e;
+                padding: 14px;
+                border-radius: 9px;
+                font-size: 14px;
+                margin-bottom: 16px;
+              "
+            >
+              Analyze our quarterly revenue performance and identify the major
+              growth drivers.
+            </div>
+            <div
+              style="
+                background: #101010;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <div
+                style="
+                  font-size: 12px;
+                  color: var(--validated);
+                  margin-bottom: 8px;
+                "
+              >
+                Task requirements established · Sample output prepared
+              </div>
+              <p
+                id="exp-output"
+                style="
+                  font-size: 15px;
+                  font-weight: 300;
+                  color: #eaeaea;
+                  min-height: 44px;
+                "
+              >
+                Revenue increased by 25% over the previous quarter, with
+                enterprise subscriptions contributing the largest absolute
+                increase.
+              </p>
+              <div class="grid-4" style="margin-top: 18px; font-size: 13px">
+                <div
+                  style="background: #171717; padding: 12px; border-radius: 8px"
+                >
+                  <span style="color: var(--data-blue)">01</span> Revenue
+                  development
+                </div>
+                <div
+                  style="background: #171717; padding: 12px; border-radius: 8px"
+                >
+                  <span style="color: var(--data-blue)">02</span> Segment
+                  contribution
+                </div>
+                <div
+                  style="background: #171717; padding: 12px; border-radius: 8px"
+                >
+                  <span style="color: var(--data-blue)">03</span> Operational
+                  considerations
+                </div>
+                <div
+                  style="background: #171717; padding: 12px; border-radius: 8px"
+                >
+                  <span style="color: var(--data-blue)">04</span> Recommended
+                  next steps
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption" style="margin-top: 10px">
+            Interactive interface proposal using predefined sample content.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 04 — CONVERSATIONAL INTELLIGENCE (White)
+    =================================================================== -->
+      <section
+        id="conversational-intelligence"
+        class="section-pad"
+        style="
+          background: #fff;
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="editorial-split">
+            <div>
+              <div class="eyebrow" style="color: #666">
+                04 / CONVERSATIONAL INTELLIGENCE
+              </div>
+              <h2 class="section-h2">Understand more than the words.</h2>
+            </div>
+            <div
+              class="body-copy"
+              style="color: #333; display: grid; gap: 14px"
+            >
+              <p style="color: #080808; font-weight: 400">
+                Effective assistance begins with understanding what the user is
+                trying to accomplish.
+              </p>
+              <p>
+                A request may contain explicit instructions, implicit
+                objectives, previous decisions, formatting requirements and
+                constraints that must remain consistent throughout the task.
+              </p>
+              <p>
+                DSRT Chat is designed to interpret these elements together,
+                helping the system respond to the underlying objective rather
+                than treating every message as an isolated instruction.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 52px">
+            <div style="border-top: 1px solid #ddd; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">
+                Intent understanding
+              </h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Identify the objective behind a request and its associated
+                requirements.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #ddd; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">
+                Instruction awareness
+              </h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Preserve explicit instructions, constraints and expected output
+                formats.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #ddd; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">
+                Contextual interpretation
+              </h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Interpret new messages in relation to relevant previous
+                information.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #ddd; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">
+                Task development
+              </h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Support the progression from broad questions to structured
+                deliverables.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #ddd; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">
+                Adaptive clarification
+              </h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Identify material ambiguities that require additional
+                information.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #ddd; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">
+                Conversational refinement
+              </h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Incorporate corrections and new requirements into ongoing work.
+              </p>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 56px;
+              background: #080808;
+              color: #fff;
+              border-radius: 14px;
+              padding: 30px;
+            "
+          >
+            <div class="eyebrow" style="color: var(--chat-blue)">
+              DSRT CHAT / REQUEST UNDERSTANDING
+            </div>
+            <h3 style="font-size: 22px; font-weight: 500">
+              Semantic relevance distribution
+            </h3>
+            <div style="overflow-x: auto; margin-top: 16px">
+              <svg
+                id="svg-semantic-surface"
+                viewBox="0 0 920 340"
+                style="width: 100%; min-width: 520px; height: auto"
+                role="img"
+                aria-label="Conceptual mathematical surface representing relationships between request elements"
+              ></svg>
+            </div>
+            <p class="caption" style="margin-top: 8px">
+              Conceptual mathematical surface; not a measurement of internal
+              neural activity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 05 — DOCUMENT INTELLIGENCE (Light Grey)
+    =================================================================== -->
+      <section
+        id="document-intelligence"
+        class="section-pad"
+        style="
+          background: var(--bg-doc);
+          color: #080808;
+          border-bottom: 1px solid #d8d8d4;
+        "
+      >
+        <div class="editorial-container">
+          <div class="editorial-split">
+            <div>
+              <div class="eyebrow" style="color: #666">
+                05 / DOCUMENT INTELLIGENCE
+              </div>
+              <h2 class="section-h2">Work directly with your information.</h2>
+            </div>
+            <div
+              class="body-copy"
+              style="color: #333; display: grid; gap: 14px"
+            >
+              <p style="color: #080808; font-weight: 400">
+                Documents are rarely useful in isolation. Their value emerges
+                when information can be understood, compared, questioned and
+                applied to a real objective.
+              </p>
+              <p>
+                DSRT Chat is intended to provide a conversational environment
+                for examining documents, extracting relevant information,
+                identifying relationships and developing outputs grounded in the
+                information available.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="ui-window"
+            style="margin-top: 44px; color: #fff; padding: 24px"
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 18px;
+              "
+            >
+              <strong style="font-size: 14px"
+                >Financial report.pdf · Document workspace</strong
+              >
+              <span style="font-size: 12px; color: var(--validated)"
+                >Click reference to highlight passage</span
+              >
+            </div>
+
+            <div class="doc-split">
+              <div
+                id="doc-viewer-box"
+                style="
+                  background: #faf9f6;
+                  color: #080808;
+                  border-radius: 10px;
+                  padding: 18px;
+                  max-height: 260px;
+                  overflow-y: auto;
+                "
+              >
+                <div
+                  style="
+                    font-size: 11px;
+                    color: #666;
+                    text-transform: uppercase;
+                    margin-bottom: 10px;
+                  "
+                >
+                  DOCUMENT EXCERPT
+                </div>
+                <div
+                  style="
+                    padding: 12px;
+                    border-radius: 8px;
+                    background: #fff;
+                    border: 1px solid #e5e5e5;
+                    margin-bottom: 10px;
+                  "
+                >
+                  <strong style="font-size: 13px"
+                    >Executive overview · Page 2</strong
+                  >
+                  <p
+                    style="
+                      font-size: 13px;
+                      color: #444;
+                      font-weight: 300;
+                      margin-top: 4px;
+                    "
+                  >
+                    Enterprise subscription renewals remained resilient
+                    throughout the fiscal period.
+                  </p>
+                </div>
+                <div
+                  id="cited-p4"
+                  style="
+                    padding: 12px;
+                    border-radius: 8px;
+                    background: rgba(118, 154, 184, 0.2);
+                    border: 1px solid var(--data-blue);
+                  "
+                >
+                  <strong style="font-size: 13px"
+                    >Financial performance · Page 4</strong
+                  >
+                  <p
+                    style="
+                      font-size: 13.5px;
+                      color: #111;
+                      font-weight: 400;
+                      margin-top: 4px;
+                    "
+                  >
+                    Annual revenue increased from $4.0 million to $5.2 million.
+                    Operating expenditure increased from $2.8 million to $3.4
+                    million.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                style="
+                  background: #101010;
+                  border: 1px solid var(--border-dark);
+                  border-radius: 10px;
+                  padding: 18px;
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: space-between;
+                  gap: 14px;
+                "
+              >
+                <div
+                  style="
+                    background: #1d1d1d;
+                    padding: 12px;
+                    border-radius: 8px;
+                    font-size: 13.5px;
+                  "
+                >
+                  How has operating profitability changed?
+                </div>
+                <div>
+                  <div
+                    style="
+                      font-size: 12px;
+                      color: var(--chat-blue);
+                      margin-bottom: 6px;
+                    "
+                  >
+                    DSRT AI
+                  </div>
+                  <p style="font-size: 14px; font-weight: 300; color: #eaeaea">
+                    Operating profit increased from $1.2M to $1.8M, or 50%.
+                    Operating margin increased from 30.0% to approximately
+                    34.6%.
+                  </p>
+                  <button
+                    type="button"
+                    id="cite-jump-btn"
+                    class="pill-btn active"
+                    style="margin-top: 12px; font-size: 12px"
+                  >
+                    Referenced: Financial performance · Page 4
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption" style="color: #555; margin-top: 8px">
+            Sample documents and responses, not a connection to a live
+            document-processing service.
+          </p>
+
+          <div class="grid-3" style="margin-top: 48px">
+            <div style="border-top: 1px solid #c8c8c4; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">Examine</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Explore detailed documents and locate information relevant to
+                your objectives.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #c8c8c4; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">Compare</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Understand similarities, differences and inconsistencies across
+                related materials.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #c8c8c4; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">Analyze</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Turn available numerical and textual information into structured
+                findings.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #c8c8c4; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">Reference</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Connect conclusions to relevant document passages where
+                references are available.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #c8c8c4; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">Extract</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Identify obligations, requirements, figures, decisions and
+                important information.
+              </p>
+            </div>
+            <div style="border-top: 1px solid #c8c8c4; padding-top: 16px">
+              <h3 style="font-size: 18px; font-weight: 500">Develop</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Use document information to prepare reports, summaries and
+                professional materials.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         INSTALLATION 20 — DOCUMENT COMPARISON (Editorial Surface)
+    =================================================================== -->
+      <section
+        id="document-comparison"
+        class="section-pad"
+        style="
+          background: var(--bg-editorial);
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: #666">
+            DSRT CHAT / DOCUMENT COMPARISON
+          </div>
+          <h2 class="secondary-h3">Understand what has changed.</h2>
+          <div
+            style="
+              background: #fff;
+              border: 1px solid var(--border-light);
+              border-radius: 14px;
+              padding: 24px;
+              margin-top: 24px;
+              overflow-x: auto;
+            "
+          >
+            <svg
+              viewBox="0 0 880 210"
+              style="width: 100%; min-width: 540px; height: auto"
+              role="img"
+              aria-label="Corresponding and reordered document sections"
+            >
+              <rect
+                x="20"
+                y="24"
+                width="260"
+                height="36"
+                rx="6"
+                fill="#F6F6F4"
+                stroke="#DDD"
+              />
+              <text x="34" y="47" font-size="12" fill="#111">
+                §1 Scope of Services
+              </text>
+              <rect
+                x="600"
+                y="24"
+                width="260"
+                height="36"
+                rx="6"
+                fill="#F6F6F4"
+                stroke="#DDD"
+              />
+              <text x="614" y="47" font-size="12" fill="#111">
+                §1 Scope of Services
+              </text>
+              <path
+                d="M 280 42 C 420 42, 460 42, 600 42"
+                stroke="#9CA3AF"
+                stroke-width="14"
+                stroke-opacity="0.22"
+                fill="none"
+              />
+
+              <rect
+                x="20"
+                y="84"
+                width="260"
+                height="36"
+                rx="6"
+                fill="#F0F5FA"
+                stroke="#769AB8"
+              />
+              <text x="34" y="107" font-size="12" fill="#111">
+                §2 Data Retention (90 Days)
+              </text>
+              <rect
+                x="600"
+                y="144"
+                width="260"
+                height="36"
+                rx="6"
+                fill="#F0F5FA"
+                stroke="#B4A185"
+              />
+              <text x="614" y="167" font-size="12" fill="#111">
+                §3 Data Retention (30–90 Days)
+              </text>
+              <path
+                d="M 280 102 C 430 102, 450 162, 600 162"
+                stroke="#B4A185"
+                stroke-width="16"
+                stroke-opacity="0.32"
+                fill="none"
+              />
+
+              <rect
+                x="20"
+                y="144"
+                width="260"
+                height="36"
+                rx="6"
+                fill="#F0F5FA"
+                stroke="#769AB8"
+              />
+              <text x="34" y="167" font-size="12" fill="#111">
+                §3 Security Controls
+              </text>
+              <rect
+                x="600"
+                y="84"
+                width="260"
+                height="36"
+                rx="6"
+                fill="#F0F5FA"
+                stroke="#769AB8"
+              />
+              <text x="614" y="107" font-size="12" fill="#111">
+                §2 Security &amp; Audit Controls
+              </text>
+              <path
+                d="M 280 162 C 430 162, 450 102, 600 102"
+                stroke="#769AB8"
+                stroke-width="16"
+                stroke-opacity="0.32"
+                fill="none"
+              />
+            </svg>
+            <p class="caption" style="color: #666; margin-top: 10px">
+              Graphical example of corresponding and reordered document
+              sections.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 06 — EVIDENCE INSPECTION (Black)
+    =================================================================== -->
+      <section
+        id="evidence-inspection"
+        class="section-pad"
+        style="
+          background: var(--bg-dark);
+          border-bottom: 1px solid var(--border-dark);
+        "
+      >
+        <div class="editorial-container">
+          <div class="editorial-split">
+            <div>
+              <div class="eyebrow" style="color: var(--chat-blue)">
+                06 / INFORMATION AND EVIDENCE
+              </div>
+              <h2 class="section-h2">Information you can examine.</h2>
+            </div>
+            <div
+              class="body-copy"
+              style="color: #ccc; display: grid; gap: 14px"
+            >
+              <p style="color: #fff; font-weight: 400">
+                Intelligence is more useful when its conclusions can be
+                inspected.
+              </p>
+              <p>
+                DSRT Chat is designed to distinguish between available
+                information, derived conclusions, assumptions and unresolved
+                questions. Source availability and source correctness remain
+                distinct.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="ui-window matrix-layout"
+            style="margin-top: 44px; padding: 24px"
+          >
+            <div style="overflow-x: auto">
+              <div class="eyebrow" style="color: var(--chat-blue)">
+                DSRT CHAT / EVIDENCE INSPECTION — Claim-to-source relationships
+              </div>
+              <table class="dsrt-table">
+                <thead>
+                  <tr style="color: #999">
+                    <th>Conclusion</th>
+                    <th>Financial Report</th>
+                    <th>Board Deck</th>
+                    <th>Ops Memo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Revenue growth (+30% YoY)</td>
+                    <td style="color: var(--validated)">Direct support</td>
+                    <td style="color: var(--validated)">Direct support</td>
+                    <td style="color: #777">No identified support</td>
+                  </tr>
+                  <tr>
+                    <td>Operating margin 34.6%</td>
+                    <td style="color: var(--validated)">Direct support</td>
+                    <td style="color: var(--chat-blue)">Partial support</td>
+                    <td style="color: #777">No identified support</td>
+                  </tr>
+                  <tr>
+                    <td>FY26 EU expansion readiness</td>
+                    <td style="color: #777">No identified support</td>
+                    <td style="color: var(--chat-blue)">Partial support</td>
+                    <td style="color: var(--chat-blue)">Partial support</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div
+              style="
+                background: #101010;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <div class="eyebrow" style="color: var(--validated)">
+                INSPECTED PASSAGE
+              </div>
+              <p style="font-size: 13px; color: #ddd; font-weight: 300">
+                Financial Report · Page 4: "Annual revenue increased from $4.0M
+                to $5.2M (+30.0%). Operating expenditure increased from $2.8M to
+                $3.4M."
+              </p>
+              <p class="caption" style="margin-top: 12px">
+                Hypothetical evidence relationships for a financial analysis
+                task.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 07 — CONTEXT INTELLIGENCE (White)
+    =================================================================== -->
+      <section
+        id="context-intelligence"
+        class="section-pad"
+        style="
+          background: #fff;
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="editorial-split">
+            <div>
+              <div class="eyebrow" style="color: #666">
+                07 / CONTEXT INTELLIGENCE
+              </div>
+              <h2 class="section-h2">
+                Continue from where your work left off.
+              </h2>
+            </div>
+            <div
+              class="body-copy"
+              style="color: #333; display: grid; gap: 14px"
+            >
+              <p style="color: #080808; font-weight: 400">
+                Complex work rarely happens in a single interaction.
+              </p>
+              <p>
+                DSRT Chat is designed around the principle that relevant
+                information should remain available when it contributes to the
+                current objective, while unnecessary context should not consume
+                computational resources without purpose.
+              </p>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 48px;
+              background: #0b0b0b;
+              color: #fff;
+              border-radius: 14px;
+              padding: 28px;
+            "
+          >
+            <div class="eyebrow" style="color: var(--chat-blue)">
+              DSRT CHAT / CONTEXT INTELLIGENCE — Information retained throughout
+              a task
+            </div>
+            <div style="overflow-x: auto; margin-top: 12px">
+              <svg
+                viewBox="0 0 900 220"
+                style="width: 100%; min-width: 520px; height: auto"
+                role="img"
+                aria-label="Context streamgraph across ten interactions"
+              >
+                <path
+                  d="M 40 95 C 260 80, 560 85, 860 88 L 860 116 C 560 115, 260 112, 40 118 Z"
+                  fill="#769AB8"
+                  fill-opacity="0.85"
+                />
+                <path
+                  d="M 40 118 C 260 112, 560 115, 860 116 L 860 144 C 560 148, 260 145, 40 136 Z"
+                  fill="#8DAF9E"
+                  fill-opacity="0.82"
+                />
+                <path
+                  d="M 40 78 C 260 44, 560 58, 860 72 L 860 88 C 560 85, 260 80, 40 95 Z"
+                  fill="#A9C3D9"
+                  fill-opacity="0.78"
+                />
+                <path
+                  d="M 40 136 C 260 145, 560 148, 860 144 L 860 168 C 560 172, 260 178, 40 152 Z"
+                  fill="#B4A185"
+                  fill-opacity="0.78"
+                />
+                <line
+                  x1="676"
+                  y1="22"
+                  x2="676"
+                  y2="195"
+                  stroke="#FFF"
+                  stroke-width="1.5"
+                />
+                <text
+                  x="676"
+                  y="16"
+                  text-anchor="middle"
+                  fill="#FFF"
+                  font-size="11"
+                >
+                  Interaction 8
+                </text>
+              </svg>
+            </div>
+            <p class="caption" style="margin-top: 8px">
+              Conceptual information distribution across ten interactions, using
+              synthetic values.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 08 — COMPUTATIONAL EFFICIENCY (Matte Black)
+    =================================================================== -->
+      <section
+        id="computational-efficiency"
+        class="section-pad"
+        style="background: #101010; border-bottom: 1px solid var(--border-dark)"
+      >
+        <div class="editorial-container">
+          <div class="editorial-split">
+            <div>
+              <div class="eyebrow" style="color: var(--chat-blue)">
+                08 / COMPUTATIONAL ECONOMICS
+              </div>
+              <h2 class="section-h2">
+                More useful intelligence from computation.
+              </h2>
+            </div>
+            <div
+              class="body-copy"
+              style="color: #ccc; display: grid; gap: 14px"
+            >
+              <p>
+                Through LLM Amplification and the principles of PTIS, DSRT AI
+                seeks to improve the relationship between computational
+                expenditure and useful work.
+              </p>
+              <p style="color: #fff; font-weight: 400">
+                The objective is not simply to produce fewer tokens. It is to
+                make computation contribute more effectively to the task.
+              </p>
+            </div>
+          </div>
+
+          <div class="ui-window" style="margin-top: 44px; padding: 28px">
+            <div class="eyebrow" style="color: var(--chat-blue)">
+              DSRT CHAT / COMPUTATIONAL ECONOMICS — End-to-end token expenditure
+            </div>
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 24px;
+                align-items: center;
+                justify-content: space-between;
+                margin-top: 16px;
+              "
+            >
+              <div style="flex: 1; min-width: 240px">
+                <label
+                  for="wf-slider"
+                  style="
+                    font-size: 13px;
+                    color: #ccc;
+                    display: flex;
+                    justify-content: space-between;
+                  "
+                >
+                  <span
+                    >Assumed reduction of eligible input and repeated
+                    tokens</span
+                  >
+                  <strong id="wf-pct-label" style="color: var(--chat-blue)"
+                    >45%</strong
+                  >
+                </label>
+                <input
+                  id="wf-slider"
+                  type="range"
+                  min="15"
+                  max="65"
+                  value="45"
+                  style="width: 100%; margin-top: 8px; accent-color: #769ab8"
+                />
+              </div>
+              <div style="display: flex; gap: 18px; flex-wrap: wrap">
+                <div
+                  style="
+                    background: #101010;
+                    padding: 12px 18px;
+                    border-radius: 9px;
+                    border: 1px solid var(--border-dark);
+                  "
+                >
+                  <div style="font-size: 11px; color: #999">
+                    Baseline tokens
+                  </div>
+                  <div style="font-size: 21px; font-weight: 500">12,000</div>
+                </div>
+                <div
+                  style="
+                    background: #101010;
+                    padding: 12px 18px;
+                    border-radius: 9px;
+                    border: 1px solid var(--border-dark);
+                  "
+                >
+                  <div style="font-size: 11px; color: #999">
+                    Adjusted tokens
+                  </div>
+                  <div
+                    id="wf-adjusted"
+                    style="
+                      font-size: 21px;
+                      font-weight: 500;
+                      color: var(--chat-blue);
+                    "
+                  >
+                    9,430
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: #101010;
+                    padding: 12px 18px;
+                    border-radius: 9px;
+                    border: 1px solid var(--border-dark);
+                  "
+                >
+                  <div style="font-size: 11px; color: #999">Net reduction</div>
+                  <div
+                    id="wf-net"
+                    style="
+                      font-size: 21px;
+                      font-weight: 500;
+                      color: var(--validated);
+                    "
+                  >
+                    21.4%
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="caption" style="margin-top: 16px">
+              Hypothetical token accounting including amplification overhead
+              (+850 tokens). Token reduction does not necessarily equal monetary
+              savings or equivalent output quality.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 09 — ADAPTIVE EXECUTION (White)
+    =================================================================== -->
+      <section
+        id="adaptive-execution"
+        class="section-pad"
+        style="
+          background: #fff;
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="editorial-split">
+            <div>
+              <div class="eyebrow" style="color: #666">
+                09 / ADAPTIVE EXECUTION
+              </div>
+              <h2 class="section-h2">
+                Different tasks require different levels of intelligence.
+              </h2>
+            </div>
+            <div
+              class="body-copy"
+              style="color: #333; display: grid; gap: 14px"
+            >
+              <p>
+                DSRT Chat is designed to adapt execution to the complexity,
+                requirements and expected quality of a task—pursuing
+                computational efficiency without treating every interaction as a
+                request to minimize reasoning.
+              </p>
+            </div>
+          </div>
+
+          <div
+            style="
+              margin-top: 44px;
+              background: #0a0a0a;
+              color: #fff;
+              border-radius: 14px;
+              padding: 28px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 12px;
+                margin-bottom: 16px;
+              "
+            >
+              <div>
+                <div
+                  class="eyebrow"
+                  style="color: var(--chat-blue); margin-bottom: 4px"
+                >
+                  DSRT CHAT / ADAPTIVE EXECUTION
+                </div>
+                <strong style="font-size: 19px; font-weight: 500"
+                  >Task-dependent computational activity</strong
+                >
+              </div>
+              <div class="pill-tabs">
+                <button type="button" class="pill-btn adp-tab" data-adp="quick">
+                  Quick question
+                </button>
+                <button
+                  type="button"
+                  class="pill-btn active adp-tab"
+                  data-adp="structured"
+                >
+                  Structured task
+                </button>
+                <button
+                  type="button"
+                  class="pill-btn adp-tab"
+                  data-adp="complex"
+                >
+                  Complex analysis
+                </button>
+              </div>
+            </div>
+            <div style="overflow-x: auto">
+              <svg
+                id="svg-adaptive-curves"
+                viewBox="0 0 880 210"
+                style="width: 100%; min-width: 500px; height: auto"
+                role="img"
+                aria-label="Task-dependent computational activity profiles"
+              ></svg>
+            </div>
+            <p class="caption" style="margin-top: 10px">
+              Simulated execution profiles. Relative activity does not represent
+              measured processing time or model intelligence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 10 & 11 & 22 — STRUCTURED OUTPUTS & CONTINUOUS REFINEMENT
+    =================================================================== -->
+      <section
+        id="structured-outputs"
+        class="section-pad"
+        style="
+          background: var(--bg-matte);
+          border-bottom: 1px solid var(--border-dark);
+        "
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: var(--chat-blue)">
+            10 / FROM CONVERSATION TO COMPLETED WORK
+          </div>
+          <h2 class="section-h2">An answer is only the beginning.</h2>
+          <div
+            class="ui-window doc-split"
+            style="margin-top: 36px; padding: 24px"
+          >
+            <div>
+              <div class="eyebrow" style="color: #888">CONVERSATION</div>
+              <div
+                style="
+                  background: #1e1e1e;
+                  padding: 14px;
+                  border-radius: 8px;
+                  font-size: 14px;
+                "
+              >
+                Prepare an executive report.
+              </div>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 12px;
+                "
+              >
+                The requested information has been organized into a structured
+                working output.
+              </p>
+            </div>
+            <div
+              style="
+                background: #101010;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <div class="eyebrow" style="color: var(--chat-blue)">
+                WORKING OUTPUT · Executive performance report
+              </div>
+              <p style="font-size: 13.5px; color: #ddd; font-weight: 300">
+                Revenue growth accelerated during the quarter, supported by
+                increased enterprise demand and improved operating performance.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="continuous-refinement"
+        class="section-pad"
+        style="
+          background: #fff;
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: #666">
+            11 / REVISION AND REFINEMENT
+          </div>
+          <h2 class="section-h2">Develop ideas without starting over.</h2>
+          <p
+            class="body-copy"
+            style="color: #444; max-width: 740px; margin-top: 16px"
+          >
+            Incorporate additional information, changing requirements and
+            tailored Technical, Executive or Operational perspectives from a
+            common body of work.
+          </p>
+        </div>
+      </section>
+
+      <section
+        id="workspace-transformation"
+        class="section-pad"
+        style="background: #080808; border-bottom: 1px solid var(--border-dark)"
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: var(--chat-blue)">
+            CONTINUOUS WORKSPACE EXPANSION
+          </div>
+          <div class="grid-4" style="margin-top: 20px">
+            <div
+              style="
+                background: #131313;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <div style="font-size: 11px; color: var(--chat-blue)">
+                STAGE 01
+              </div>
+              <strong style="display: block; margin: 4px 0"
+                >The conversation</strong
+              ><span style="font-size: 13px; color: #aaa; font-weight: 300"
+                >A single, focused question establishes the working
+                objective.</span
+              >
+            </div>
+            <div
+              style="
+                background: #131313;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <div style="font-size: 11px; color: var(--chat-blue)">
+                STAGE 02
+              </div>
+              <strong style="display: block; margin: 4px 0"
+                >The information</strong
+              ><span style="font-size: 13px; color: #aaa; font-weight: 300"
+                >Relevant documents and contextual requirements enter the
+                workspace.</span
+              >
+            </div>
+            <div
+              style="
+                background: #131313;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <div style="font-size: 11px; color: var(--chat-blue)">
+                STAGE 03
+              </div>
+              <strong style="display: block; margin: 4px 0">The analysis</strong
+              ><span style="font-size: 13px; color: #aaa; font-weight: 300"
+                >The workspace expands to accommodate structured outputs.</span
+              >
+            </div>
+            <div
+              style="
+                background: #131313;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <div style="font-size: 11px; color: var(--chat-blue)">
+                STAGE 04
+              </div>
+              <strong style="display: block; margin: 4px 0">The result</strong
+              ><span style="font-size: 13px; color: #aaa; font-weight: 300"
+                >The final document remains alongside the conversation.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 12 — PROFESSIONAL APPLICATIONS (Matte Black)
+    =================================================================== -->
+      <section
+        id="professional-applications"
+        class="section-pad"
+        style="background: #0d0d0d; border-bottom: 1px solid var(--border-dark)"
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: var(--chat-blue)">
+            12 / PROFESSIONAL APPLICATIONS
+          </div>
+          <h2 class="section-h2">Built for the work you do.</h2>
+          <div class="grid-3" style="margin-top: 40px">
+            <div
+              style="
+                background: #151515;
+                padding: 22px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <strong>Business</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Strategic decision matrices, market assessments and proposals.
+              </p>
+            </div>
+            <div
+              style="
+                background: #151515;
+                padding: 22px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <strong>Engineering</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Requirement dependencies, specifications and change evaluation.
+              </p>
+            </div>
+            <div
+              style="
+                background: #151515;
+                padding: 22px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <strong>Finance</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Financial variance waterfalls, filing reconciliation and memos.
+              </p>
+            </div>
+            <div
+              style="
+                background: #151515;
+                padding: 22px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <strong>Research</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Source relationship matrices and grounded literature synthesis.
+              </p>
+            </div>
+            <div
+              style="
+                background: #151515;
+                padding: 22px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <strong>Education</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Progressive conceptual explanations from intuition to formalism.
+              </p>
+            </div>
+            <div
+              style="
+                background: #151515;
+                padding: 22px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <strong>Operations</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Workload distribution timelines, SOPs and capacity planning.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 13 — UNDERLYING TECHNOLOGY (Off-White)
+    =================================================================== -->
+      <section
+        id="underlying-technology"
+        class="section-pad"
+        style="
+          background: var(--bg-editorial);
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: #666">
+            13 / UNDERLYING TECHNOLOGY
+          </div>
+          <h2 class="section-h2">Powered by intelligence amplification.</h2>
+          <div style="margin-top: 40px; border-top: 1px solid #ccc">
+            <div
+              style="
+                padding: 20px 0;
+                border-bottom: 1px solid #ccc;
+                display: grid;
+                grid-template-columns: 60px 220px 1fr;
+                gap: 16px;
+              "
+            >
+              <span>01</span><strong>Noitra V4</strong
+              ><span style="color: #444; font-weight: 300"
+                >The underlying intelligence amplification engine designed to
+                govern task understanding, adaptive execution and
+                evaluation.</span
+              >
+            </div>
+            <div
+              style="
+                padding: 20px 0;
+                border-bottom: 1px solid #ccc;
+                display: grid;
+                grid-template-columns: 60px 220px 1fr;
+                gap: 16px;
+              "
+            >
+              <span>02</span><strong>LLM Amplification</strong
+              ><span style="color: #444; font-weight: 300"
+                >A technological approach to improving the useful capabilities
+                and computational efficiency of existing language models.</span
+              >
+            </div>
+            <div
+              style="
+                padding: 20px 0;
+                border-bottom: 1px solid #ccc;
+                display: grid;
+                grid-template-columns: 60px 220px 1fr;
+                gap: 16px;
+              "
+            >
+              <span>03</span><strong>Context Intelligence</strong
+              ><span style="color: #444; font-weight: 300"
+                >The management and interpretation of relevant information
+                throughout an intelligence task.</span
+              >
+            </div>
+            <div
+              style="
+                padding: 20px 0;
+                border-bottom: 1px solid #ccc;
+                display: grid;
+                grid-template-columns: 60px 220px 1fr;
+                gap: 16px;
+              "
+            >
+              <span>04</span><strong>PTIS</strong
+              ><span style="color: #444; font-weight: 300"
+                >A computational principle focused on improving the amount of
+                useful intelligence obtained from token expenditure.</span
+              >
+            </div>
+            <div
+              style="
+                padding: 20px 0;
+                border-bottom: 1px solid #ccc;
+                display: grid;
+                grid-template-columns: 60px 220px 1fr;
+                gap: 16px;
+              "
+            >
+              <span>05</span><strong>Token Compression</strong
+              ><span style="color: #444; font-weight: 300"
+                >Techniques intended to reduce unnecessary input representation
+                while preserving task-relevant information.</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 14 — INTELLIGENCE EVALUATION (Dark)
+    =================================================================== -->
+      <section
+        id="intelligence-evaluation"
+        class="section-pad"
+        style="
+          background: var(--bg-dark);
+          border-bottom: 1px solid var(--border-dark);
+        "
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: var(--chat-blue)">
+            14 / INTELLIGENCE EVALUATION
+          </div>
+          <h2 class="section-h2">
+            Efficiency should not come at the expense of useful work.
+          </h2>
+          <p
+            class="body-copy"
+            style="color: #ccc; max-width: 760px; margin-top: 16px"
+          >
+            DSRT AI evaluates computational expenditure against defined task
+            acceptance criteria across matched tasks, including amplification
+            overhead.
+          </p>
+
+          <div class="ui-window" style="margin-top: 40px; padding: 28px">
+            <div class="eyebrow" style="color: var(--chat-blue)">
+              DSRT CHAT / INTELLIGENCE EVALUATION — Computational expenditure
+              and task acceptance
+            </div>
+            <div style="overflow-x: auto; margin-top: 14px">
+              <svg
+                viewBox="0 0 880 250"
+                style="width: 100%; min-width: 520px; height: auto"
+                role="img"
+                aria-label="Cost-quality acceptance landscape comparing Amplified scenario and Baseline scenario"
+              >
+                <rect
+                  x="65"
+                  y="25"
+                  width="775"
+                  height="90"
+                  fill="rgba(141,175,158,0.1)"
+                />
+                <line
+                  x1="65"
+                  y1="115"
+                  x2="840"
+                  y2="115"
+                  stroke="#8DAF9E"
+                  stroke-dasharray="5 4"
+                />
+                <text
+                  x="832"
+                  y="107"
+                  text-anchor="end"
+                  fill="#8DAF9E"
+                  font-size="10.5"
+                >
+                  Acceptance threshold (≥ 80%)
+                </text>
+                <line
+                  x1="65"
+                  y1="25"
+                  x2="65"
+                  y2="215"
+                  stroke="rgba(255,255,255,0.24)"
+                />
+                <line
+                  x1="65"
+                  y1="215"
+                  x2="840"
+                  y2="215"
+                  stroke="rgba(255,255,255,0.24)"
+                />
+                <path
+                  d="M 130 100 Q 430 62, 740 52"
+                  fill="none"
+                  stroke="#8DAF9E"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M 160 175 Q 480 140, 790 120"
+                  fill="none"
+                  stroke="#B4A185"
+                  stroke-width="1.6"
+                />
+                <circle cx="430" cy="68" r="5.5" fill="#8DAF9E" />
+                <text
+                  x="430"
+                  y="55"
+                  text-anchor="middle"
+                  fill="#8DAF9E"
+                  font-size="11"
+                >
+                  Amplified scenario
+                </text>
+                <circle cx="570" cy="142" r="5.5" fill="#B4A185" />
+                <text
+                  x="570"
+                  y="162"
+                  text-anchor="middle"
+                  fill="#B4A185"
+                  font-size="11"
+                >
+                  Baseline scenario
+                </text>
+                <text
+                  x="450"
+                  y="240"
+                  text-anchor="middle"
+                  fill="#9CA3AF"
+                  font-size="11"
+                >
+                  Total computational expenditure (including amplification
+                  overhead) →
+                </text>
+              </svg>
+            </div>
+            <p class="caption" style="margin-top: 8px">
+              Hypothetical cost-quality relationship, not a DSRT Chat benchmark
+              result.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 15 — ENGINEERING RELIABILITY (White)
+    =================================================================== -->
+      <section
+        id="engineering-reliability"
+        class="section-pad"
+        style="
+          background: #fff;
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: #666">
+            15 / ENGINEERING RELIABILITY
+          </div>
+          <h2 class="section-h2">Designed with engineering discipline.</h2>
+          <div class="grid-4" style="margin-top: 40px">
+            <div
+              style="
+                background: var(--bg-editorial);
+                padding: 20px;
+                border-radius: 10px;
+              "
+            >
+              <strong>Requirements awareness</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Evaluate whether an output addresses the task and its stated
+                requirements.
+              </p>
+            </div>
+            <div
+              style="
+                background: var(--bg-editorial);
+                padding: 20px;
+                border-radius: 10px;
+              "
+            >
+              <strong>Information boundaries</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Respect applicable access controls and information-handling
+                requirements.
+              </p>
+            </div>
+            <div
+              style="
+                background: var(--bg-editorial);
+                padding: 20px;
+                border-radius: 10px;
+              "
+            >
+              <strong>Uncertainty awareness</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Distinguish unresolved questions and limitations from
+                established findings.
+              </p>
+            </div>
+            <div
+              style="
+                background: var(--bg-editorial);
+                padding: 20px;
+                border-radius: 10px;
+              "
+            >
+              <strong>Execution visibility</strong>
+              <p
+                style="
+                  font-size: 13.5px;
+                  color: #555;
+                  font-weight: 300;
+                  margin-top: 6px;
+                "
+              >
+                Make relevant execution outcomes and computational measurements
+                available.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 16 — ACCESS OPTIONS (Black)
+    =================================================================== -->
+      <section
+        id="access-options"
+        class="section-pad"
+        style="
+          background: var(--bg-dark);
+          border-bottom: 1px solid var(--border-dark);
+        "
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: var(--chat-blue)">
+            16 / SCALES OF WORK
+          </div>
+          <h2 class="section-h2">Intelligence for different scales of work.</h2>
+          <div class="grid-3" style="margin-top: 44px">
+            <div
+              style="
+                background: #131313;
+                padding: 26px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <h3 style="font-size: 22px; font-weight: 500">Individuals</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Everyday intelligence, document interaction and task
+                development.
+              </p>
+            </div>
+            <div
+              style="
+                background: #131313;
+                padding: 26px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <h3 style="font-size: 22px; font-weight: 500">Teams</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Shared work requirements, consistent workflows and team
+                productivity objectives.
+              </p>
+            </div>
+            <div
+              style="
+                background: #131313;
+                padding: 26px;
+                border-radius: 12px;
+                border: 1px solid var(--border-dark);
+              "
+            >
+              <h3 style="font-size: 22px; font-weight: 500">Enterprises</h3>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #bbb;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Enterprise requirements, deployment considerations, governance
+                and measurement.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 17 — FREQUENTLY ASKED QUESTIONS (Off-White)
+    =================================================================== -->
+      <section
+        id="frequently-asked-questions"
+        class="section-pad"
+        style="
+          background: var(--bg-editorial);
+          color: #080808;
+          border-bottom: 1px solid var(--border-light);
+        "
+      >
+        <div class="editorial-container">
+          <div class="eyebrow" style="color: #666">
+            17 / FREQUENTLY ASKED QUESTIONS
+          </div>
+          <h2 class="secondary-h3">Common questions about DSRT Chat</h2>
+          <div style="margin-top: 32px; display: grid; gap: 12px">
+            <details
+              open
+              style="
+                background: #fff;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-light);
+              "
+            >
+              <summary style="font-weight: 500; cursor: pointer">
+                What is DSRT Chat?
+              </summary>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                DSRT Chat is a conversational intelligence workspace combining
+                amplified reasoning, document interaction, contextual continuity
+                and structured professional task execution.
+              </p>
+            </details>
+            <details
+              style="
+                background: #fff;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-light);
+              "
+            >
+              <summary style="font-weight: 500; cursor: pointer">
+                How is DSRT Chat different from a conventional AI chatbot?
+              </summary>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Conversation is the interface while intelligence amplification
+                is the underlying technology—preserving task constraints,
+                inspecting documents and developing structured deliverables.
+              </p>
+            </details>
+            <details
+              style="
+                background: #fff;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-light);
+              "
+            >
+              <summary style="font-weight: 500; cursor: pointer">
+                What is the relationship between DSRT Chat and Noitra V4?
+              </summary>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Noitra V4 is the underlying amplification engine governing task
+                understanding, adaptive execution and evaluation.
+              </p>
+            </details>
+            <details
+              style="
+                background: #fff;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-light);
+              "
+            >
+              <summary style="font-weight: 500; cursor: pointer">
+                Can DSRT Chat work with documents?
+              </summary>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Yes. DSRT Chat examines documents, compares versions and links
+                conclusions to inspectable source passages.
+              </p>
+            </details>
+            <details
+              style="
+                background: #fff;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-light);
+              "
+            >
+              <summary style="font-weight: 500; cursor: pointer">
+                Does DSRT Chat replace Work Mode?
+              </summary>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                No. DSRT Chat focuses on interactive conversational
+                intelligence, whereas Work Mode focuses on sustained autonomous
+                execution.
+              </p>
+            </details>
+            <details
+              style="
+                background: #fff;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-light);
+              "
+            >
+              <summary style="font-weight: 500; cursor: pointer">
+                Does amplification always reduce expenditure?
+              </summary>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Amplification introduces overhead on individual steps, seeking
+                net computational efficiency across multi-turn or
+                document-intensive tasks.
+              </p>
+            </details>
+            <details
+              style="
+                background: #fff;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-light);
+              "
+            >
+              <summary style="font-weight: 500; cursor: pointer">
+                Can DSRT Chat produce incorrect information?
+              </summary>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Yes. Evidence inspection and uncertainty awareness assist human
+                verification rather than guaranteeing zero errors.
+              </p>
+            </details>
+            <details
+              style="
+                background: #fff;
+                padding: 18px;
+                border-radius: 10px;
+                border: 1px solid var(--border-light);
+              "
+            >
+              <summary style="font-weight: 500; cursor: pointer">
+                How can I access DSRT Chat?
+              </summary>
+              <p
+                style="
+                  font-size: 14px;
+                  color: #444;
+                  font-weight: 300;
+                  margin-top: 8px;
+                "
+              >
+                Access is available through DSRT AI individual, team and
+                enterprise plans.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+         SECTION 18 — CLOSING STATEMENT (Black)
+    =================================================================== -->
+      <section
+        id="closing-statement"
+        class="section-pad"
+        style="background: var(--bg-dark); text-align: center"
+      >
+        <div class="editorial-container">
+          <svg
+            id="svg-closing-ribbon"
+            viewBox="0 0 920 210"
+            style="
+              width: 100%;
+              max-width: 880px;
+              height: auto;
+              margin: 0 auto 36px;
+              display: block;
+            "
+            role="img"
+            aria-label="Converging mathematical curve installation"
+          ></svg>
+          <div class="eyebrow" style="color: #ccc">DSRT CHAT</div>
+          <h2 class="section-h2">Move from questions to possibilities.</h2>
+          <p
+            class="body-copy"
+            style="color: #999; max-width: 560px; margin: 14px auto 0"
+          >
+            Intelligence designed to understand, develop and advance your work.
+          </p>
+          <div
+            class="hero-cta-row"
+            style="
+              display: flex;
+              justify-content: center;
+              gap: 14px;
+              margin-top: 32px;
+            "
+          >
+            <a href="#access-options" class="btn btn-primary"
+              >Get access to DSRT Chat</a
+            >
+            <a href="#underlying-technology" class="btn btn-secondary"
+              >Explore DSRT AI</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      id="global-footer"
+      style="
+        background: #050505;
+        border-top: 1px solid var(--border-dark);
+        padding: 48px 0;
+        color: #888;
+        font-size: 13px;
+      "
+    >
+      <div
+        class="container"
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+        "
+      >
+        <div style="display: flex; align-items: center; gap: 10px; color: #fff">
+          <img
+            src="assets/DSRT logo.png"
+            alt="DSRT AI"
+            style="width: 22px; height: 22px"
+          />
+          <span>DSRT AI · /products/dsrt-chat/</span>
+        </div>
+        <div>© 2026 DSRT AI. Intelligence amplification systems.</div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // 1. Mega-menu & Mobile Menu controller (hover, click, Escape)
+        const trigger = document.getElementById("mega-trigger");
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mega = document.getElementById("mega-menu");
+        if (mega) {
+          const toggleMenu = () => {
+            const open = mega.classList.toggle("open");
+            if (trigger) trigger.setAttribute("aria-expanded", String(open));
+          };
+          if (trigger) {
+            trigger.addEventListener("click", toggleMenu);
+            trigger.addEventListener("mouseenter", () => {
+              mega.classList.add("open");
+              trigger.setAttribute("aria-expanded", "true");
+            });
+          }
+          if (mobileBtn) mobileBtn.addEventListener("click", toggleMenu);
+          mega.addEventListener("mouseleave", () => {
+            if (window.innerWidth > 1024) {
+              mega.classList.remove("open");
+              if (trigger) trigger.setAttribute("aria-expanded", "false");
+            }
+          });
+          mega.querySelectorAll("a").forEach((a) => {
+            a.addEventListener("click", () => mega.classList.remove("open"));
+          });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+              mega.classList.remove("open");
+              if (trigger) trigger.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        // 1b. Adaptive Execution Curves (#svg-adaptive-curves)
+        const adpSvg = document.getElementById("svg-adaptive-curves");
+        const adpProfiles = {
+          quick: [0.55, 0.32, 0.6, 0.24],
+          structured: [0.74, 0.78, 0.76, 0.58],
+          complex: [0.86, 0.96, 0.82, 0.88],
+        };
+        const renderAdp = (mode) => {
+          if (!adpSvg) return;
+          const amps = adpProfiles[mode] || adpProfiles.structured;
+          const defs = [
+            { n: "Understanding", c: "#91AEC8", px: 0.18, w: 0.13, a: amps[0] },
+            { n: "Reasoning", c: "#769AB8", px: 0.44, w: 0.16, a: amps[1] },
+            { n: "Generation", c: "#8DAF9E", px: 0.68, w: 0.15, a: amps[2] },
+            { n: "Verification", c: "#B4A185", px: 0.86, w: 0.12, a: amps[3] },
+          ];
+          let s =
+            '<line x1="40" y1="185" x2="840" y2="185" stroke="rgba(255,255,255,0.2)"/>';
+          defs.forEach((cv) => {
+            let d = "";
+            for (let i = 0; i <= 56; i++) {
+              const u = i / 56;
+              const x = 40 + u * 800;
+              const y =
+                185 -
+                cv.a *
+                  145 *
+                  Math.exp(-Math.pow(u - cv.px, 2) / (2 * cv.w * cv.w));
+              d += (i === 0 ? "M " : " L ") + x.toFixed(1) + " " + y.toFixed(1);
+            }
+            s += `<path d="${d}" fill="none" stroke="${cv.c}" stroke-width="2"/>`;
+            s += `<text x="${(40 + cv.px * 800).toFixed(0)}" y="${(175 - cv.a * 145).toFixed(0)}" text-anchor="middle" fill="${cv.c}" font-size="11.5">${cv.n}</text>`;
+          });
+          adpSvg.innerHTML = s;
+        };
+        renderAdp("structured");
+        document.querySelectorAll(".adp-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll(".adp-tab")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderAdp(btn.dataset.adp);
+          });
+        });
+
+        // 2. Sticky sub-navigation visibility after Hero
+        const hero = document.getElementById("hero");
+        const subnav = document.getElementById("product-navigation");
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!hero || !subnav) return;
+            subnav.classList.toggle(
+              "visible",
+              hero.getBoundingClientRect().bottom <= 90,
+            );
+          },
+          { passive: true },
+        );
+
+        // 3. Hero quick-chip interaction
+        const heroData = {
+          doc: {
+            q: "Examine the Q4 financial report alongside our operating plan and identify margin expansion drivers.",
+            a: "Operating profit increased 50% YoY to $1.8M (34.6% margin), supported by enterprise tier expansion and disciplined unit compute expenditure.",
+          },
+          res: {
+            q: "Synthesize regulatory and technical requirements for sovereign enterprise inference deployments.",
+            a: "Deployments require isolated tenant context memory, deterministic audit trails and explicit data-residency boundaries.",
+          },
+          str: {
+            q: "Develop a phased rollout strategy balancing computational expenditure and verification rigor.",
+            a: "A three-stage rollout prioritizes document-grounded workflows first, establishing baseline acceptance gates before scaling.",
+          },
+        };
+        document.querySelectorAll(".hero-chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document
+              .querySelectorAll(".hero-chip")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            const d = heroData[btn.dataset.mode];
+            if (d) {
+              document.getElementById("hero-q-text").textContent = d.q;
+              document.getElementById("hero-a-text").textContent = d.a;
+            }
+          });
+        });
+
+        // 4. Render Work Evolution SVG (#svg-work-evolution)
+        const workSvg = document.getElementById("svg-work-evolution");
+        if (workSvg) {
+          const stages = [
+            { l: "Question", x: 80 },
+            { l: "Understanding", x: 290 },
+            { l: "Development", x: 500 },
+            { l: "Refinement", x: 710 },
+            { l: "Output", x: 920 },
+          ];
+          let html = "";
+          stages.forEach((s) => {
+            html += `<line x1="${s.x}" y1="20" x2="${s.x}" y2="265" stroke="rgba(255,255,255,0.16)" stroke-dasharray="4 5"/>`;
+            html += `<text x="${s.x}" y="296" text-anchor="middle" fill="#A3A3A3" font-size="12.5">${s.l}</text>`;
+          });
+          for (let k = -9; k <= 9; k++) {
+            const n = k / 9;
+            const y0 = 142 + n * 10;
+            const y1 = 142 + n * 22;
+            const y2 = 142 + n * 42;
+            const y3 = 142 + n * 82;
+            const y4 = 142 + n * 114;
+            const pri = k % 3 === 0;
+            html += `<path d="M 80 ${y0} C 185 ${y0}, 210 ${y1}, 290 ${y1} C 380 ${y1}, 420 ${y2}, 500 ${y2} C 590 ${y2}, 630 ${y3}, 710 ${y3} C 800 ${y3}, 850 ${y4}, 920 ${y4}" fill="none" stroke="${pri ? "#C5D8E8" : "#769AB8"}" stroke-width="${pri ? "1.3" : "0.75"}" stroke-opacity="${pri ? "0.85" : "0.32"}"/>`;
+          }
+          html += `<circle cx="80" cy="142" r="6" fill="#DCE9F5"/>`;
+          workSvg.innerHTML = html;
+        }
+
+        // 5. Render Semantic Surface SVG (#svg-semantic-surface)
+        const semSvg = document.getElementById("svg-semantic-surface");
+        if (semSvg) {
+          let paths = "";
+          const peaks = [
+            { u: 0.26, v: 0.36, a: 74, s: 0.14 },
+            { u: 0.58, v: 0.3, a: 92, s: 0.15 },
+            { u: 0.48, v: 0.68, a: 66, s: 0.14 },
+          ];
+          for (let r = 0; r < 22; r++) {
+            const v = r / 21;
+            let d = "";
+            for (let c = 0; c <= 42; c++) {
+              const u = c / 42;
+              let z = 0;
+              peaks.forEach((p) => {
+                z +=
+                  p.a *
+                  Math.exp(
+                    -(Math.pow(u - p.u, 2) + Math.pow(v - p.v, 2)) /
+                      (2 * p.s * p.s),
+                  );
+              });
+              const x = 130 + v * 120 + u * 580;
+              const y = 115 + v * 185 - z;
+              d += (c === 0 ? "M " : " L ") + x.toFixed(1) + " " + y.toFixed(1);
+            }
+            paths += `<path d="${d}" fill="none" stroke="#85A7C4" stroke-width="${r % 4 === 0 ? "1.05" : "0.65"}" stroke-opacity="${(0.25 + v * 0.5).toFixed(2)}"/>`;
+          }
+          semSvg.innerHTML = paths;
+        }
+
+        // 6. Experience DSRT Chat Tabs (one-time typing + Skip)
+        const expCopy = {
+          analysis: {
+            p: "Analyze our quarterly revenue performance and identify the major growth drivers.",
+            o: "Revenue increased by 25% over the previous quarter, with enterprise subscriptions contributing the largest absolute increase.",
+          },
+          research: {
+            p: "Examine primary regulatory and architectural requirements for enterprise document intelligence.",
+            o: "Reviewed four primary sources: enterprise architectures converge on isolated context memory and auditable source citations.",
+          },
+          writing: {
+            p: "Prepare an executive board summary of Q4 operating performance.",
+            o: "Draft executive memorandum prepared with verified margin metrics, segment breakdown and Q1 onboarding priorities.",
+          },
+          learning: {
+            p: "Explain why selective context retention improves multi-turn reasoning efficiency.",
+            o: "Separating durable objectives from obsolete intermediate turns keeps computation focused on unresolved task constraints.",
+          },
+        };
+        const played = { analysis: true };
+        let timer = null;
+        const skipBtn = document.getElementById("exp-skip-btn");
+        let currentKey = "analysis";
+
+        document.querySelectorAll(".exp-tab").forEach((tab) => {
+          tab.addEventListener("click", () => {
+            document
+              .querySelectorAll(".exp-tab")
+              .forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            currentKey = tab.dataset.exp;
+            const item = expCopy[currentKey];
+            document.getElementById("exp-prompt").textContent = item.p;
+            const outEl = document.getElementById("exp-output");
+            if (timer) clearInterval(timer);
+            if (played[currentKey]) {
+              outEl.textContent = item.o;
+              skipBtn.style.display = "none";
+            } else {
+              let idx = 0;
+              outEl.textContent = "";
+              skipBtn.style.display = "inline-flex";
+              timer = setInterval(() => {
+                idx += 4;
+                if (idx >= item.o.length) {
+                  outEl.textContent = item.o;
+                  played[currentKey] = true;
+                  skipBtn.style.display = "none";
+                  clearInterval(timer);
+                } else {
+                  outEl.textContent = item.o.slice(0, idx);
+                }
+              }, 22);
+            }
+          });
+        });
+        if (skipBtn) {
+          skipBtn.addEventListener("click", () => {
+            if (timer) clearInterval(timer);
+            played[currentKey] = true;
+            document.getElementById("exp-output").textContent =
+              expCopy[currentKey].o;
+            skipBtn.style.display = "none";
+          });
+        }
+
+        // 7. Citation scroll highlight
+        const citeBtn = document.getElementById("cite-jump-btn");
+        if (citeBtn) {
+          citeBtn.addEventListener("click", () => {
+            const p4 = document.getElementById("cited-p4");
+            p4?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        }
+
+        // 8. Token Waterfall Slider calculation
+        const slider = document.getElementById("wf-slider");
+        if (slider) {
+          slider.addEventListener("input", () => {
+            const pct = Number(slider.value);
+            document.getElementById("wf-pct-label").textContent = pct + "%";
+            const saved = Math.round((7600 * pct) / 100);
+            const adjusted = 12000 - saved + 850;
+            const net = (((12000 - adjusted) / 12000) * 100).toFixed(1);
+            document.getElementById("wf-adjusted").textContent =
+              adjusted.toLocaleString();
+            document.getElementById("wf-net").textContent = net + "%";
+          });
+        }
+
+        // 9. Closing Ribbon SVG (#svg-closing-ribbon)
+        const rib = document.getElementById("svg-closing-ribbon");
+        if (rib) {
+          let out = "";
+          for (let i = 0; i < 22; i++) {
+            const t = i / 21;
+            let d = "";
+            for (let s = 0; s <= 64; s++) {
+              const u = s / 64;
+              const x = 30 + u * 860;
+              const env = 0.32 + 0.68 * Math.sin(u * Math.PI);
+              const y =
+                105 -
+                Math.sin(u * Math.PI * 1.85 - 0.55) * 38 * env +
+                Math.cos(u * Math.PI * 2.15 + t * 1.6) * 48 * env;
+              d += (s === 0 ? "M " : " L ") + x.toFixed(1) + " " + y.toFixed(1);
+            }
+            const hi = i === 0 || i === 21 || i % 5 === 0;
+            out += `<path d="${d}" fill="none" stroke="${hi ? "#CEDEEB" : "#8BAAC4"}" stroke-width="${hi ? "1.1" : "0.68"}" stroke-opacity="${hi ? "0.82" : "0.38"}"/>`;
+          }
+          rib.innerHTML = out;
+        }
+      })();
+    </script>
+  </body>
+</html>
