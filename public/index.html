@@ -75,8 +75,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
 }
 .nav.scrolled .nav-logo{color:#fff}
 .nav-logo img{width:26px;height:26px;object-fit:contain}
-.nav-menu{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:30px}
-.nav-link{font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;white-space:nowrap;transition:color .2s}
+.nav-menu{position:absolute;left:50%;top:0;transform:translateX(-50%);display:flex;gap:30px;height:100%;align-items:center}
+.nav-link{font-size:13.5px;font-weight:500;color:#475569;text-decoration:none;white-space:nowrap;transition:color .2s;background:none;border:none;padding:0;font-family:inherit;cursor:pointer}
 .nav-link:hover{color:#0f172a}
 .nav.scrolled .nav-link{color:#a3a3a3}
 .nav.scrolled .nav-link:hover{color:#fff}
@@ -85,6 +85,38 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
   font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;
   transition:transform .3s var(--spring),background .2s;
 }
+/* ---- Nav mega menus ---- */
+.nav-item{display:inline-flex;align-items:center;height:100%}
+.nav-link.has-menu{display:inline-flex;align-items:center;gap:5px}
+.nav-chevron{transition:transform .22s var(--ease);flex-shrink:0}
+.nav-item:hover .nav-chevron,
+.nav-item.is-open .nav-chevron{transform:rotate(180deg)}
+.mega-menu{
+  position:absolute;top:calc(100% + 6px);left:50%;
+  transform:translateX(-50%) translateY(-8px);
+  background:#fff;color:#0f172a;border-radius:16px;padding:14px 18px;
+  box-shadow:0 24px 64px -16px rgba(6,9,15,.28),0 0 0 1px rgba(6,9,15,.06);
+  display:grid;grid-template-columns:repeat(2,minmax(280px,1fr));gap:2px 20px;
+  width:min(840px,calc(100vw - 48px));
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s var(--ease);
+  z-index:1001;
+}
+.mega-menu::before{content:'';position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav-item:hover .mega-menu,
+.nav-item.is-open .mega-menu{
+  opacity:1;visibility:visible;pointer-events:auto;
+  transform:translateX(-50%) translateY(0);
+}
+.mega-item{
+  display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;
+  column-gap:16px;row-gap:3px;padding:12px 14px;border-radius:10px;
+  text-decoration:none;color:inherit;transition:background .15s var(--ease);
+}
+.mega-item:hover{background:#f4f7fb}
+.mega-item-title{grid-column:1;grid-row:1;font-size:14px;font-weight:600;color:#0f172a;line-height:1.35}
+.mega-item-num{grid-column:2;grid-row:1;font-size:11px;font-weight:500;color:#94a3b8;font-variant-numeric:tabular-nums;align-self:start;padding-top:2px}
+.mega-item-desc{grid-column:1/-1;grid-row:2;font-size:12.5px;color:#64748b;line-height:1.55}
 .btn-nav:hover{transform:translateY(-1px)}
 .nav.scrolled .btn-nav{background:#fff;color:#0a0a0a}
 
@@ -655,11 +687,145 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid rgba(
     Dsrt AI
   </a>
   <div class="nav-menu">
-    <a class="nav-link" href="features.html">Features</a>
-    <a class="nav-link" href="/pricing">Pricing</a>
-    <a class="nav-link" href="dsrt-labs.html">Dsrt Labs</a>
-    <a class="nav-link" href="developers.html">Developers</a>
-    <a class="nav-link" href="learn.html">Learn</a>
+  <div class="nav-item">
+    <button class="nav-link has-menu" type="button" aria-haspopup="true" aria-expanded="false">
+      Technology
+      <svg class="nav-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="mega-menu" role="menu">
+      <a class="mega-item" href="technology-overview.html" role="menuitem">
+        <span class="mega-item-title">Technology Overview</span>
+        <span class="mega-item-num">002</span>
+        <span class="mega-item-desc">Comprehensive introduction to DSRT AI.</span>
+      </a>
+      <a class="mega-item" href="llm-amplification.html" role="menuitem">
+        <span class="mega-item-title">LLM Amplification</span>
+        <span class="mega-item-num">003</span>
+        <span class="mega-item-desc">Amplification principles &amp; computational efficiency.</span>
+      </a>
+      <a class="mega-item" href="noitra-v4.html" role="menuitem">
+        <span class="mega-item-title">Noitra V4</span>
+        <span class="mega-item-num">004</span>
+        <span class="mega-item-desc">Fourth-generation amplification engine.</span>
+      </a>
+      <a class="mega-item" href="ptis.html" role="menuitem">
+        <span class="mega-item-title">Per-Token Intelligence System</span>
+        <span class="mega-item-num">005</span>
+        <span class="mega-item-desc">Governing principles for maximizing accepted output.</span>
+      </a>
+      <a class="mega-item" href="context-intelligence.html" role="menuitem">
+        <span class="mega-item-title">Context Intelligence</span>
+        <span class="mega-item-num">006</span>
+        <span class="mega-item-desc">Context relevance, continuity &amp; information fidelity.</span>
+      </a>
+      <a class="mega-item" href="token-compression.html" role="menuitem">
+        <span class="mega-item-title">Token Compression</span>
+        <span class="mega-item-num">007</span>
+        <span class="mega-item-desc">Semantic compression &amp; preservation of task intent.</span>
+      </a>
+      <a class="mega-item" href="intelligence-execution.html" role="menuitem">
+        <span class="mega-item-title">Intelligence Execution</span>
+        <span class="mega-item-num">008</span>
+        <span class="mega-item-desc">Adaptive &amp; verifiable computational execution.</span>
+      </a>
+      <a class="mega-item" href="computational-optimization.html" role="menuitem">
+        <span class="mega-item-title">Computational Optimization</span>
+        <span class="mega-item-num">009</span>
+        <span class="mega-item-desc">Resource efficiency &amp; expenditure discipline.</span>
+      </a>
+      <a class="mega-item" href="adaptive-reasoning.html" role="menuitem">
+        <span class="mega-item-title">Adaptive Reasoning</span>
+        <span class="mega-item-num">010</span>
+        <span class="mega-item-desc">Task complexity &amp; intermediate reasoning control.</span>
+      </a>
+      <a class="mega-item" href="memory-systems.html" role="menuitem">
+        <span class="mega-item-title">Memory Systems</span>
+        <span class="mega-item-num">011</span>
+        <span class="mega-item-desc">Persistent memory &amp; continuity across tasks.</span>
+      </a>
+      <a class="mega-item" href="verification-systems.html" role="menuitem">
+        <span class="mega-item-title">Verification Systems</span>
+        <span class="mega-item-num">012</span>
+        <span class="mega-item-desc">Output verification &amp; evidence preservation.</span>
+      </a>
+      <a class="mega-item" href="intelligence-infrastructure.html" role="menuitem">
+        <span class="mega-item-title">Intelligence Infrastructure</span>
+        <span class="mega-item-num">013</span>
+        <span class="mega-item-desc">Scalable, reliable &amp; accountable intelligence.</span>
+      </a>
+      <a class="mega-item" href="technology-evolution.html" role="menuitem">
+        <span class="mega-item-title">Technology Evolution</span>
+        <span class="mega-item-num">014</span>
+        <span class="mega-item-desc">Development from V1 through Noitra V4.</span>
+      </a>
+    </div>
+  </div>
+  <div class="nav-item">
+    <button class="nav-link has-menu" type="button" aria-haspopup="true" aria-expanded="false">
+      Products
+      <svg class="nav-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="mega-menu" role="menu">
+      <a class="mega-item" href="products-overview.html" role="menuitem">
+        <span class="mega-item-title">Products Overview</span>
+        <span class="mega-item-num">015</span>
+        <span class="mega-item-desc">DSRT AI's commercial software portfolio.</span>
+      </a>
+      <a class="mega-item" href="dsrt-chat.html" role="menuitem">
+        <span class="mega-item-title">DSRT Chat</span>
+        <span class="mega-item-num">016</span>
+        <span class="mega-item-desc">Conversational workspace &amp; amplified reasoning.</span>
+      </a>
+      <a class="mega-item" href="coco.html" role="menuitem">
+        <span class="mega-item-title">Coco</span>
+        <span class="mega-item-num">017</span>
+        <span class="mega-item-desc">Software engineering environment &amp; code workflows.</span>
+      </a>
+      <a class="mega-item" href="work-mode.html" role="menuitem">
+        <span class="mega-item-title">Work Mode</span>
+        <span class="mega-item-num">018</span>
+        <span class="mega-item-desc">Everyday amplified execution &amp; persistent memory.</span>
+      </a>
+      <a class="mega-item" href="war-mode.html" role="menuitem">
+        <span class="mega-item-title">War Mode</span>
+        <span class="mega-item-num">019</span>
+        <span class="mega-item-desc">Controlled raw vs. amplified comparisons.</span>
+      </a>
+      <a class="mega-item" href="dsrt-ai-for-individuals.html" role="menuitem">
+        <span class="mega-item-title">DSRT AI for Individuals</span>
+        <span class="mega-item-num">020</span>
+        <span class="mega-item-desc">Personal productivity, professional analysis.</span>
+      </a>
+      <a class="mega-item" href="dsrt-ai-for-teams.html" role="menuitem">
+        <span class="mega-item-title">DSRT AI for Teams</span>
+        <span class="mega-item-num">021</span>
+        <span class="mega-item-desc">Collaborative intelligence workflows.</span>
+      </a>
+      <a class="mega-item" href="dsrt-ai-for-enterprise.html" role="menuitem">
+        <span class="mega-item-title">DSRT AI for Enterprise</span>
+        <span class="mega-item-num">022</span>
+        <span class="mega-item-desc">Enterprise deployment, governance &amp; security.</span>
+      </a>
+      <a class="mega-item" href="industry-solutions.html" role="menuitem">
+        <span class="mega-item-title">Industry Solutions</span>
+        <span class="mega-item-num">023</span>
+        <span class="mega-item-desc">Construction, finance, engineering &amp; more.</span>
+      </a>
+      <a class="mega-item" href="custom-software-systems.html" role="menuitem">
+        <span class="mega-item-title">Custom Software Systems</span>
+        <span class="mega-item-num">024</span>
+        <span class="mega-item-desc">Specialized enterprise operating software.</span>
+      </a>
+      <a class="mega-item" href="founding-access.html" role="menuitem">
+        <span class="mega-item-title">Founding Access Program</span>
+        <span class="mega-item-num">025</span>
+        <span class="mega-item-desc">Early tier registration, pricing benefits &amp; more.</span>
+      </a>
+    </div>
+  </div>
+  <a class="nav-link" href="/pricing">Pricing</a>
+  <a class="nav-link" href="developers.html">Developers</a>
+  <a class="nav-link" href="learn.html">Learn</a>
   </div>
   <div class="nav-actions">
     <a class="btn-nav ripple-holder" href="registration.html?intent=preregister">Pre-register</a>
@@ -1466,6 +1632,34 @@ function closeAllDropdowns(){
   document.querySelectorAll('.dropdown-menu,.attachment-menu').forEach(m=>m.classList.remove('show'));
   activeMenu=null;
 }
+
+/* ============================================================
+   NAV MEGA MENUS                                    ★ CHANGE 3a
+   ============================================================ */
+function closeMegaMenus(){
+  document.querySelectorAll('.nav-item.is-open').forEach(item=>{
+    item.classList.remove('is-open');
+    const btn=item.querySelector('.nav-link.has-menu');
+    if(btn) btn.setAttribute('aria-expanded','false');
+  });
+}
+function initMegaMenus(){
+  document.querySelectorAll('.nav-item').forEach(item=>{
+    const btn=item.querySelector('.nav-link.has-menu');
+    if(!btn) return;
+    btn.addEventListener('click',e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      const wasOpen=item.classList.contains('is-open');
+      closeMegaMenus();
+      if(!wasOpen){
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+}
+
 function renderProviderDropdown(){
   const c=document.getElementById('providerDropdownItems'); if(!c) return;
   const out=[];
@@ -2192,6 +2386,7 @@ function closeIndModal(ev){
    GLOBAL EVENTS
    ============================================================ */
 document.addEventListener('click',e=>{
+  if(!e.target.closest('.nav-item')) closeMegaMenus();   // ★ CHANGE 3b (added; original line below kept intact)
   if(activeMenu&&!e.target.closest('.dropdown-menu,.attachment-menu')) closeAllDropdowns();
   const p=e.target.closest('#providerDropdownItems .dropdown-item[data-provider]');
   if(p){e.stopPropagation();selectProvider(p.dataset.provider);return;}
@@ -2202,6 +2397,7 @@ document.addEventListener('keydown',e=>{
   if(e.key!=='Escape') return;
   if(document.getElementById('workSpace').classList.contains('show')){closeWorkSpace();return;}
   if(document.getElementById('indModal').classList.contains('show')){closeIndModal();return;}
+  closeMegaMenus();                                       // ★ CHANGE 3c
   closeAllDropdowns();
 });
 
@@ -2217,11 +2413,13 @@ window.addEventListener('DOMContentLoaded',()=>{
   updateScrollText();
   updateDynamicScroll();
   updatePageDots();
+  initMegaMenus();                                        // ★ CHANGE 3d
   initSystem();
   initHero();
   initIndustries();
   startCtaTicker();
 });
+
 </script>
 </body>
 </html>
