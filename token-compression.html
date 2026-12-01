@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Token Compression | DSRT AI</title>
+
+  <meta name="description" content="DSRT AI's Token Compression discipline: semantic compression, information representation, semantic correspondence, computational expenditure and preservation of meaning in compact representations.">
+  <meta name="author" content="DSRT AI">
+  <meta name="application-name" content="DSRT AI">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://www.dsrtai.com/token-compression.html">
+  <meta name="theme-color" content="#242424">
+  <meta name="color-scheme" content="light dark">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DSRT AI">
+  <meta property="og:title" content="Token Compression — DSRT AI">
+  <meta property="og:description" content="Efficient information representation without semantic loss: semantic compression, correspondence mapping, tomography, fingerprints and the Compression Studio.">
+  <meta property="og:url" content="https://www.dsrtai.com/token-compression.html">
+  <meta property="og:locale" content="en_US">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Token Compression | DSRT AI">
+  <meta name="twitter:description" content="Explore DSRT AI's discipline of efficient, meaning-preserving information representation.">
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* -------------------------------------------------------------
+       DESIGN SYSTEM & TOKENS
+       ------------------------------------------------------------- */
+    :root {
+      --canvas: #080808;
+      --navbar-bg: #242424;
+      --ivory: #F4F4EF;
+      --warm-white: #F2F1EC;
+      --paper: #FAFAF7;
+      --pale-blue: #E5EBF1;
+      --lavender: #E9E7EF;
+      --steel: #E8EDF4;
+      --stone: #EDEDE8;
+      --charcoal: #171A1D;
+      --ink: #1D1E20;
+      --subtext: #5E6066;
+      --rel-blue: #41688D;
+      --rel-blue-deep: #2E4A66;
+      --rel-blue-soft: #A9BCD0;
+      --rel-blue-glow: rgba(65, 104, 141, 0.25);
+      --validated: #748F80;
+      --validated-deep: #557E6B;
+      --unresolved: #B29B76;
+      --review: #8C7550;
+      --insufficient: #7A5548;
+      --temporal: #8A7E9E;
+      --font-primary: 'Lexend', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --nav-height: 72px;
+      --content-max-width: 1280px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--font-primary);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #E3E2DC; }
+    ::-webkit-scrollbar-thumb { background: #B9B7AC; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--rel-blue); }
+    .container { width: 100%; max-width: var(--content-max-width); margin: 0 auto; padding: 0 28px; }
+
+    /* -------------------------------------------------------------
+       GLOBAL MATTE NAVIGATION
+       ------------------------------------------------------------- */
+    .global-nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      height: var(--nav-height); background-color: var(--navbar-bg);
+      border-bottom: 1px solid #333333; z-index: 1000;
+      display: flex; align-items: center;
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: var(--content-max-width); margin: 0 auto; padding: 0 28px; }
+    .nav-brand { display: flex; align-items: center; gap: 12px; }
+    .nav-logo-img { height: 32px; width: auto; display: block; object-fit: contain; }
+    .nav-brand-text { font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #F7F9FC; }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-link { font-size: 13px; color: #A3A8B0; transition: color 0.2s ease; }
+    .nav-link:hover, .nav-link.active { color: #FFFFFF; }
+    .nav-link.active { font-weight: 500; position: relative; }
+    .nav-link.active::after {
+      content: ''; position: absolute; bottom: -6px; left: 0; width: 100%;
+      height: 2px; background-color: var(--rel-blue); border-radius: 2px;
+    }
+    .mobile-menu-btn { display: none; background: none; border: 1px solid #444; color: #fff; padding: 6px 12px; border-radius: 4px; font-size: 13px; cursor: pointer; }
+
+    /* -------------------------------------------------------------
+       SUB NAVIGATION (scrollable, blurred ends)
+       ------------------------------------------------------------- */
+    .sub-nav-container {
+      position: sticky; top: var(--nav-height); z-index: 999;
+      background: #141518; border-bottom: 1px solid #23262C; overflow: hidden;
+    }
+    .sub-nav-scroll { overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; }
+    .sub-nav-scroll::-webkit-scrollbar { display: none; }
+    .sub-nav { display: flex; gap: 10px; padding: 10px 28px; }
+    .sub-nav-link {
+      display: inline-block; white-space: nowrap; padding: 8px 15px;
+      border-radius: 6px; font-size: 12px; font-weight: 500; color: #8C94A0;
+      border: 1px solid transparent; transition: all 0.2s ease;
+    }
+    .sub-nav-link:hover { color: #fff; background: rgba(255,255,255,0.04); border-color: rgba(65,104,141,0.3); }
+    .sub-nav-link.active { color: #fff; background: var(--rel-blue-glow); border-color: var(--rel-blue); }
+    .sub-nav-mask { position: absolute; top: 0; bottom: 0; width: 64px; z-index: 2; pointer-events: none; }
+    .sub-nav-mask.start { left: 0; background: linear-gradient(to right, #141518, transparent); }
+    .sub-nav-mask.end { right: 0; background: linear-gradient(to left, #141518, transparent); }
+
+    /* -------------------------------------------------------------
+       SECTION FRAMEWORK
+       ------------------------------------------------------------- */
+    .section { padding: 96px 0; position: relative; }
+    .bg-ivory { background: var(--ivory); }
+    .bg-warm { background: var(--warm-white); }
+    .bg-white { background: var(--paper); }
+    .bg-pale-blue { background: var(--pale-blue); }
+    .bg-lavender { background: var(--lavender); }
+    .bg-steel { background: var(--steel); }
+    .bg-stone { background: var(--stone); }
+    .bg-charcoal { background: var(--charcoal); color: #E7E9EC; }
+    .section-tag {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--rel-blue);
+      margin-bottom: 12px; display: inline-block;
+    }
+    .bg-charcoal .section-tag { color: #8FB3D9; }
+    .section-title {
+      font-size: clamp(28px, 3.6vw, 44px); font-weight: 500;
+      letter-spacing: -0.02em; line-height: 1.18; margin-bottom: 18px;
+      text-wrap: balance;
+    }
+    .section-desc { font-size: 16px; line-height: 1.65; color: var(--subtext); max-width: 760px; font-weight: 300; }
+    .bg-charcoal .section-desc { color: #A7AEB9; }
+    .fig-label { font-family: var(--font-mono); font-size: 11px; color: #8A8F98; letter-spacing: 0.1em; text-transform: uppercase; }
+    .disclaimer { font-size: 11px; color: #8B8F97; margin-top: 18px; max-width: 640px; }
+    .bg-charcoal .disclaimer { color: #6E7683; }
+    .card-frame {
+      background: #FFFFFF; border: 1px solid #E1E0DA; border-radius: 14px;
+      box-shadow: 0 18px 44px rgba(30, 30, 26, 0.08); overflow: hidden;
+    }
+    .card-frame.dark { background: var(--charcoal); border-color: #23272E; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+
+    /* -------------------------------------------------------------
+       HERO
+       ------------------------------------------------------------- */
+    .hero {
+      min-height: 84vh; margin-top: calc(var(--nav-height) + 44px);
+      background:
+        radial-gradient(circle at 50% 15%, rgba(65,104,141,0.10) 0%, transparent 55%),
+        linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px),
+        var(--ivory);
+      background-size: cover, 48px 48px, 48px 48px, cover;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 88px 20px 72px; position: relative; overflow: hidden;
+      border-bottom: 1px solid #E0DFD8;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 16px; background: rgba(65,104,141,0.08);
+      border: 1px solid rgba(65,104,141,0.3); border-radius: 20px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--rel-blue-deep); margin-bottom: 26px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5.4vw, 70px); font-weight: 600;
+      letter-spacing: -0.025em; line-height: 1.08; max-width: 1020px;
+      margin-bottom: 24px; text-wrap: balance;
+    }
+    .hero p { font-size: clamp(16px, 1.7vw, 20px); color: #4A4C52; font-weight: 300; max-width: 800px; margin-bottom: 36px; }
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 28px; border-radius: 6px; font-size: 14px; font-weight: 500;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-dark { background: #232426; color: #fff; border-color: #232426; }
+    .btn-dark:hover { background: var(--rel-blue); border-color: var(--rel-blue); }
+    .btn-ghost { background: transparent; color: #232426; border-color: #C9C7BC; }
+    .btn-ghost:hover { border-color: var(--rel-blue); color: var(--rel-blue-deep); }
+
+    /* -------------------------------------------------------------
+       01 · INFORMATION SCULPTURE
+       ------------------------------------------------------------- */
+    .sculpture-wrap { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: stretch; margin-top: 44px; }
+    .sculpture-stage { background: linear-gradient(160deg, #FBFBF8 0%, #EFEEE8 100%); border: 1px solid #E1E0DA; border-radius: 14px; position: relative; min-height: 480px; overflow: hidden; box-shadow: inset 0 0 80px rgba(0,0,0,0.03); }
+    .sculpture-stage canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+    .stage-caption { position: absolute; bottom: 14px; left: 16px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: #9B978B; text-transform: uppercase; }
+    .stage-tools { position: absolute; top: 14px; right: 14px; display: flex; gap: 8px; }
+    .stage-btn { background: rgba(255,255,255,0.85); border: 1px solid #D8D6CC; border-radius: 6px; padding: 7px 12px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; cursor: pointer; color: #4A4C52; transition: all 0.2s; }
+    .stage-btn:hover { border-color: var(--rel-blue); color: var(--rel-blue-deep); }
+    .sculpture-notes { display: flex; flex-direction: column; gap: 14px; }
+    .note-card { background: #fff; border: 1px solid #E4E3DC; border-radius: 10px; padding: 18px 20px; }
+    .note-card h5 { font-size: 13px; font-weight: 600; color: #23242A; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+    .note-num { font-family: var(--font-mono); font-size: 11px; color: #fff; background: var(--rel-blue); border-radius: 4px; padding: 2px 7px; }
+    .note-card p { font-size: 13px; color: #55565C; line-height: 1.55; }
+
+    /* -------------------------------------------------------------
+       02 · SEMANTIC CORRESPONDENCE
+       ------------------------------------------------------------- */
+    .correspondence-shell { margin-top: 44px; }
+    .correspondence-inner { position: relative; display: grid; grid-template-columns: 1fr 90px 1fr; gap: 0; padding: 34px; }
+    .corr-col-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: #7A7E86; text-transform: uppercase; margin-bottom: 14px; }
+    .corr-item {
+      background: #FAFAFA; border: 1px solid #E3E2E2; border-radius: 8px;
+      padding: 13px 16px; margin-bottom: 14px; cursor: pointer; transition: all 0.25s ease;
+      font-size: 13.5px; color: #33353B; position: relative;
+    }
+    .corr-item small { display: block; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #9A9CA3; margin-bottom: 4px; }
+    .corr-item:hover { border-color: var(--rel-blue); transform: translateY(-1px); }
+    .corr-item.selected { border-color: var(--rel-blue); background: #EDF2F8; box-shadow: 0 0 0 3px rgba(65,104,141,0.15); }
+    .corr-item.target-hit { border-color: var(--validated-deep); background: #EFF5F0; box-shadow: 0 0 0 3px rgba(116,143,128,0.18); }
+    #corrSvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .corr-chips { display: flex; gap: 8px; flex-wrap: wrap; padding: 4px 34px 0; }
+    .chip {
+      border: 1px solid #D8D6CE; background: #F6F6F2; border-radius: 20px;
+      padding: 6px 14px; font-size: 12px; color: #4A4C52; cursor: pointer; transition: all 0.2s;
+    }
+    .chip:hover { border-color: var(--rel-blue); color: var(--rel-blue-deep); }
+    .chip.active { background: var(--rel-blue); border-color: var(--rel-blue); color: #fff; }
+    .corr-readout { padding: 20px 34px 28px; border-top: 1px solid #ECEBE4; margin-top: 22px; }
+    .corr-readout-title { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; color: #8A8F98; text-transform: uppercase; margin-bottom: 8px; }
+    .corr-readout-body { font-size: 14px; color: #2E2F35; }
+    .corr-readout-body .arrow { color: var(--validated-deep); font-weight: 600; }
+
+    /* -------------------------------------------------------------
+       03 · TOMOGRAPHY
+       ------------------------------------------------------------- */
+    .tomo-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0; margin-top: 44px; }
+    .tomo-stage { background: #DCE4EC; position: relative; min-height: 470px; }
+    .tomo-stage canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    .tomo-badge { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: #7E8896; text-transform: uppercase; pointer-events: none; }
+    .tomo-panel { background: #F4F7FB; padding: 30px 28px; border-left: 1px solid #D5DEE8; }
+    .tomo-panel h5 { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: #2E3A48; margin-bottom: 14px; }
+    .depth-row { display: flex; justify-content: space-between; font-size: 12px; color: #4A5568; margin: 16px 0 8px; }
+    input[type="range"].tc-range { width: 100%; -webkit-appearance: none; height: 5px; border-radius: 3px; background: #C9D4E0; outline: none; margin-bottom: 6px; }
+    input[type="range"].tc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--rel-blue); cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.18); }
+    .layer-note { font-size: 11px; color: #7A8698; margin-bottom: 18px; }
+    .legend-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .legend-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #37404D; cursor: pointer; user-select: none; padding: 6px 8px; border-radius: 6px; transition: background 0.2s; }
+    .legend-item:hover { background: rgba(65,104,141,0.06); }
+    .legend-item input { accent-color: var(--rel-blue); cursor: pointer; }
+    .legend-swatch { width: 14px; height: 14px; border-radius: 3px; }
+    .compress-btn { width: 100%; background: #233246; color: #fff; border: none; border-radius: 6px; padding: 12px; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s; letter-spacing: 0.02em; }
+    .compress-btn:hover { background: var(--rel-blue); }
+
+    /* -------------------------------------------------------------
+       04 · SEMANTIC TOPOLOGY
+       ------------------------------------------------------------- */
+    .topology-shell { margin-top: 44px; padding: 30px; }
+    .topology-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 8px; }
+    .seg-toggle { display: inline-flex; background: #EFEEE9; border: 1px solid #DDDCD4; border-radius: 30px; padding: 4px; gap: 4px; }
+    .seg-btn { border: none; background: none; padding: 8px 20px; border-radius: 20px; font-size: 13px; color: #5E6066; cursor: pointer; transition: all 0.25s; }
+    .seg-btn.active { background: #232426; color: #fff; }
+    .seg-btn.active.invalid-mode { background: #7A5548; }
+    .topology-canvas { width: 100%; height: 380px; }
+    .topology-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 18px 30px 0; }
+    .tstat { background: #FBFBF8; border: 1px solid #E4E3DC; border-radius: 10px; padding: 14px 18px; }
+    .tstat-label { font-size: 11px; color: #7A7E86; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-mono); }
+    .tstat-val { font-size: 26px; font-weight: 600; font-family: var(--font-mono); color: #232426; }
+    .tstat-val.bad { color: #A3553F; }
+    .topology-note { padding: 16px 30px 26px; font-size: 13px; color: #5E6066; border-top: 1px solid #ECEBE4; margin-top: 18px; }
+
+    /* -------------------------------------------------------------
+       05 · OPERATING FRONTIER
+       ------------------------------------------------------------- */
+    .frontier-shell { margin-top: 44px; padding: 34px; }
+    .workload-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 24px; }
+    .wl-chip { background: #1F242A; border: 1px solid #2C333C; color: #A9B2BE; border-radius: 6px; padding: 8px 14px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+    .wl-chip:hover { color: #fff; border-color: #41688D; }
+    .wl-chip.active { background: var(--rel-blue); border-color: var(--rel-blue); color: #fff; }
+    .frontier-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: center; }
+    .frontier-readouts { display: flex; flex-direction: column; gap: 16px; }
+    .f-readout { border: 1px solid #262C34; background: #1B1F25; border-radius: 10px; padding: 16px 18px; }
+    .f-readout-label { font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.12em; color: #77808D; text-transform: uppercase; margin-bottom: 6px; }
+    .f-readout-val { font-size: 30px; font-weight: 600; font-family: var(--font-mono); color: #E8ECF1; }
+    .f-readout-val small { font-size: 13px; color: #77808D; font-weight: 400; }
+    .status-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+    .status-ok { background: rgba(116,143,128,0.16); color: #8CC4A0; border: 1px solid rgba(140,196,160,0.35); }
+    .status-warn { background: rgba(178,155,118,0.16); color: #D9C08A; border: 1px solid rgba(217,192,138,0.35); }
+    .status-bad { background: rgba(163,85,63,0.18); color: #E0927A; border: 1px solid rgba(224,146,122,0.35); }
+    .frontier-slider-row { margin-top: 22px; }
+    .frontier-slider-row label { display: flex; justify-content: space-between; font-size: 12px; color: #A9B2BE; margin-bottom: 10px; font-family: var(--font-mono); }
+
+    /* -------------------------------------------------------------
+       06 · WATERFALL
+       ------------------------------------------------------------- */
+    .waterfall-shell { margin-top: 44px; padding: 32px; position: relative; }
+    .waterfall-wrap { position: relative; }
+    .waterfall-tooltip {
+      position: absolute; pointer-events: none; background: #232426; color: #F2F2EF;
+      border-radius: 8px; padding: 12px 14px; font-size: 12px; line-height: 1.55;
+      max-width: 300px; opacity: 0; transform: translateY(6px); transition: opacity 0.2s, transform 0.2s;
+      z-index: 5; box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+    .waterfall-tooltip strong { color: #9CC0E4; display: block; margin-bottom: 4px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-family: var(--font-mono); }
+    .waterfall-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; border-top: 1px solid #ECEBE4; padding-top: 22px; margin-top: 10px; }
+    .wf-metric span { display: block; font-size: 11px; color: #7A7E86; text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--font-mono); margin-bottom: 4px; }
+    .wf-metric strong { font-size: 26px; font-family: var(--font-mono); font-weight: 600; color: #232426; }
+    .wf-metric strong.green { color: var(--validated-deep); }
+
+    /* -------------------------------------------------------------
+       07 · FINGERPRINT
+       ------------------------------------------------------------- */
+    .fingerprint-shell { margin-top: 44px; padding: 32px; }
+    .fp-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+    .fp-mode { display: inline-flex; background: #EFEEE9; border-radius: 30px; padding: 4px; gap: 4px; border: 1px solid #DDDCD4; }
+    .fp-mode button { border: none; background: none; border-radius: 20px; padding: 8px 18px; font-size: 12px; color: #5E6066; cursor: pointer; }
+    .fp-mode button.active { background: #232426; color: #fff; }
+    .fp-stage { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; justify-items: center; padding: 8px 0 4px; }
+    .fp-circle-wrap { text-align: center; }
+    .fp-circle-wrap h6 { font-size: 13px; font-weight: 500; color: #3B3D44; margin-top: 12px; }
+    .fingerprint-rotor { animation: spinSlow 48s linear infinite; transform-origin: center; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .fp-arrow { font-size: 30px; color: #A9A79C; }
+    .fp-legend { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+    .fp-cat { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; border: 1px solid #DDDCD4; background: #F6F6F2; border-radius: 20px; padding: 6px 14px; cursor: pointer; color: #4A4C52; transition: all 0.2s; }
+    .fp-cat .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .fp-cat:hover { border-color: var(--rel-blue); }
+    .fp-cat.active { border-color: var(--rel-blue); background: #EDF2F8; }
+    .fp-status { text-align: center; font-size: 13px; color: #3B3D44; margin-top: 16px; min-height: 22px; }
+    .fp-status.bad { color: #A3553F; font-weight: 500; }
+
+    /* -------------------------------------------------------------
+       08 · COMPUTATIONAL LANDSCAPE
+       ------------------------------------------------------------- */
+    .landscape-shell { margin-top: 44px; position: relative; min-height: 480px; }
+    .landscape-stage { background: linear-gradient(180deg, #FBFBF8 0%, #EFEFE9 100%); min-height: 480px; position: relative; }
+    .landscape-stage canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+    .landscape-caption { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 11px; color: #8B8F97; padding: 0 20px; }
+    .landscape-badge { position: absolute; top: 20px; left: 24px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E7683; background: rgba(255,255,255,0.8); border: 1px solid #E1E0DA; border-radius: 6px; padding: 6px 12px; }
+
+    /* -------------------------------------------------------------
+       09 · MICROSCOPE
+       ------------------------------------------------------------- */
+    .microscope-shell { margin-top: 44px; padding: 32px; }
+    .micro-tabs { display: inline-flex; background: #EFEEE9; border: 1px solid #DDDCD4; border-radius: 30px; padding: 4px; gap: 4px; margin-bottom: 24px; }
+    .micro-tab { border: none; background: none; padding: 9px 24px; border-radius: 20px; font-size: 13px; color: #5E6066; cursor: pointer; transition: all 0.25s; }
+    .micro-tab.active { background: #232426; color: #fff; }
+    .micro-stage { background: #FDFDFB; border: 1px solid #ECEBE4; border-radius: 12px; padding: 30px; min-height: 240px; }
+    .micro-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: #8A8F98; text-transform: uppercase; margin: 22px 0 12px; }
+    .micro-label:first-child { margin-top: 0; }
+    .sentence-view { font-size: clamp(17px, 2vw, 23px); color: #2E2F35; line-height: 1.7; font-weight: 300; }
+    .hl-a { color: #41688D; font-weight: 500; }
+    .hl-b { color: #557E6B; font-weight: 500; }
+    .hl-c { color: #8A6D3B; font-weight: 500; }
+    .hl-d { color: #6E5A8C; font-weight: 500; }
+    .phrase-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .phrase-chip { border-radius: 10px; padding: 12px 18px; font-size: 15px; border: 1px solid; background: #fff; animation: chipIn 0.5s ease both; }
+    @keyframes chipIn { from { opacity: 0; transform: translateY(10px) scale(0.96); } to { opacity: 1; transform: none; } }
+    .phrase-chip small { display: block; font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .pc-a { border-color: #B9CBDE; color: #2E4A66; } .pc-a small { color: #41688D; }
+    .pc-b { border-color: #C4D6C9; color: #37584A; } .pc-b small { color: #557E6B; }
+    .pc-c { border-color: #E0D3B4; color: #6B5426; } .pc-c small { color: #8A6D3B; }
+    .pc-d { border-color: #D5CBE0; color: #4E3E66; } .pc-d small { color: #6E5A8C; }
+    .unit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .unit-card { background: #fff; border: 1px solid #E4E3DC; border-left: 4px solid var(--rel-blue); border-radius: 8px; padding: 16px 18px; animation: chipIn 0.5s ease both; }
+    .unit-card h6 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #8A8F98; margin-bottom: 6px; }
+    .unit-card p { font-size: 16px; color: #232426; font-weight: 500; }
+    .micro-actions { margin-top: 22px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .micro-final { margin-top: 20px; background: #EDF3F9; border: 1px solid #C9D9EA; border-radius: 10px; padding: 18px 22px; font-size: 17px; color: #1F3A56; display: none; }
+    .micro-final.show { display: block; animation: chipIn 0.5s ease both; }
+
+    /* -------------------------------------------------------------
+       10 · DOCUMENT ATLAS
+       ------------------------------------------------------------- */
+    .atlas-shell { margin-top: 44px; padding: 32px; }
+    .atlas-pages { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 22px 0 8px; }
+    .atlas-page { background: #fff; border: 1px solid #D5DEE8; border-radius: 6px; padding: 8px; cursor: pointer; transition: all 0.25s; position: relative; }
+    .atlas-page:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(46,74,102,0.18); }
+    .atlas-page.highlighted { border-color: var(--rel-blue); box-shadow: 0 0 0 3px rgba(65,104,141,0.3); }
+    .atlas-page-num { font-family: var(--font-mono); font-size: 10px; color: #7A8698; text-align: center; padding: 4px 0 6px; }
+    .mini-lines { display: flex; flex-direction: column; gap: 3px; }
+    .mini-line { height: 3px; border-radius: 2px; background: #D8DDE4; }
+    .mini-line.facts { background: #748F80; }
+    .mini-line.deps { background: #8A7E9E; }
+    .mini-line.constr { background: #B29B76; }
+    .atlas-flow { text-align: center; color: #6E88A6; font-size: 19px; letter-spacing: 0.4em; margin: 6px 0 18px; }
+    .atlas-reps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .rep-card { background: #fff; border: 1px solid #D5DEE8; border-radius: 10px; padding: 18px; cursor: pointer; transition: all 0.25s; }
+    .rep-card:hover { border-color: var(--rel-blue); transform: translateY(-2px); }
+    .rep-card.selected { border-color: var(--rel-blue); box-shadow: 0 0 0 3px rgba(65,104,141,0.25); }
+    .rep-card h6 { font-size: 13px; font-weight: 600; color: #2E3A48; margin-bottom: 10px; }
+    .rep-lines { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .rep-line { height: 6px; border-radius: 3px; }
+    .atlas-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 20px; font-size: 12px; color: #4A5568; }
+    .atlas-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .atlas-legend .sw { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+    .atlas-excerpt { margin-top: 18px; background: #F0F4F9; border: 1px solid #D5DEE8; border-radius: 10px; padding: 18px 20px; font-size: 13px; color: #37404D; min-height: 64px; }
+    .atlas-excerpt strong { color: #2E4A66; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; display: block; margin-bottom: 6px; }
+
+    /* -------------------------------------------------------------
+       11 · STRESS-TESTING MATRIX
+       ------------------------------------------------------------- */
+    .stress-shell { margin-top: 44px; padding: 32px; }
+    .stress-grid { display: grid; grid-template-columns: auto repeat(8, 1fr); gap: 6px; margin: 24px 0 8px; }
+    .stress-axis-y { display: flex; flex-direction: column; justify-content: space-around; font-size: 12px; color: #A9B2BE; padding-right: 10px; text-align: right; }
+    .stress-cell {
+      height: 46px; border-radius: 4px; cursor: pointer; opacity: 0; transform: scale(0.6);
+      transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.2s;
+      border: 1px solid transparent;
+    }
+    .stress-cell.revealed { opacity: 1; transform: scale(1); }
+    .stress-cell:hover { box-shadow: 0 0 0 2px #E8ECF1; }
+    .stress-cell.selected { box-shadow: 0 0 0 2px #FFFFFF; }
+    .cell-ok { background: #557E6B; }
+    .cell-review { background: #8C7550; }
+    .cell-bad { background: #6E4A42; }
+    .stress-axis-x { display: grid; grid-template-columns: auto repeat(8, 1fr); gap: 6px; margin-bottom: 6px; }
+    .stress-axis-x span { text-align: center; font-family: var(--font-mono); font-size: 11px; color: #77808D; }
+    .stress-x-label { text-align: center; font-size: 11px; color: #77808D; letter-spacing: 0.1em; text-transform: uppercase; font-family: var(--font-mono); margin-bottom: 18px; }
+    .stress-legend { display: flex; gap: 20px; justify-content: center; font-size: 12px; color: #A9B2BE; margin-bottom: 6px; }
+    .stress-legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .stress-legend .sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .stress-report { background: #1B1F25; border: 1px solid #262C34; border-radius: 10px; padding: 20px 22px; margin-top: 18px; font-size: 13px; color: #C4CBD5; min-height: 120px; }
+    .stress-report h6 { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #8FB3D9; margin-bottom: 12px; }
+    .stress-report dl { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; }
+    .stress-report dt { color: #77808D; font-size: 11px; text-transform: uppercase; font-family: var(--font-mono); padding-top: 2px; }
+    .stress-report dd { color: #E8ECF1; }
+
+    /* -------------------------------------------------------------
+       12 · ENTROPY
+       ------------------------------------------------------------- */
+    .entropy-shell { margin-top: 44px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .entropy-formula { font-family: var(--font-mono); background: #F5F5F0; border: 1px solid #E4E3DC; border-radius: 10px; padding: 18px 22px; font-size: 15px; color: #2E2F35; margin: 18px 0; overflow-x: auto; white-space: nowrap; }
+    .entropy-readouts { display: flex; gap: 28px; margin-bottom: 18px; }
+    .entropy-readouts div span { display: block; font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: #8A8F98; margin-bottom: 4px; }
+    .entropy-readouts div strong { font-size: 30px; font-family: var(--font-mono); font-weight: 600; color: #232426; }
+    .entropy-bars { display: flex; align-items: flex-end; gap: 22px; height: 170px; border-bottom: 2px solid #D8D6CC; padding: 0 8px; margin-bottom: 20px; }
+    .e-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px; height: 100%; }
+    .e-bar { width: 100%; max-width: 64px; background: #41688D; border-radius: 4px 4px 0 0; transition: height 0.3s ease; position: relative; }
+    .e-bar.cold { background: #A9BCD0; }
+    .e-bar-label { font-family: var(--font-mono); font-size: 13px; color: #4A4C52; }
+    .e-bar-pct { font-size: 11px; color: #7A7E86; font-family: var(--font-mono); }
+    .entropy-warning { background: #FBF6EA; border: 1px solid #E4D9BE; border-left: 4px solid var(--unresolved); border-radius: 8px; padding: 16px 18px; font-size: 13px; color: #5E5138; }
+    .entropy-warning strong { display: block; font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; color: #8A6D3B; }
+
+    /* -------------------------------------------------------------
+       13 · CINEMATIC FOLDING
+       ------------------------------------------------------------- */
+    .folding-stage {
+      margin-top: 44px; border-radius: 16px; overflow: hidden; position: relative;
+      background: linear-gradient(180deg, #F7F6F1 0%, #E9E7E0 100%);
+      border: 1px solid #E0DFD6; min-height: 440px; display: flex; align-items: center; justify-content: center;
+    }
+    .fold-inner { transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .folding-stage[data-state="folded"] .fold-inner { transform: scale(0.62) rotate(-4deg); }
+    .fold-caption { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: #8B887C; }
+    .fold-timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 22px; }
+    .fold-step { background: #fff; border: 1px solid #E4E3DC; border-radius: 8px; padding: 12px 14px; }
+    .fold-step b { font-family: var(--font-mono); font-size: 10px; color: var(--rel-blue); display: block; margin-bottom: 5px; letter-spacing: 0.08em; }
+    .fold-step p { font-size: 11px; color: #55565C; line-height: 1.5; }
+
+    /* -------------------------------------------------------------
+       14 · COMPRESSION STUDIO
+       ------------------------------------------------------------- */
+    .studio-shell { margin-top: 44px; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,0.35); }
+    .studio-titlebar { background: #23262B; display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid #171A1E; }
+    .traffic { display: flex; gap: 8px; }
+    .tl { width: 11px; height: 11px; border-radius: 50%; }
+    .tl-r { background: #FF5F56; } .tl-y { background: #FFBD2E; } .tl-g { background: #27C93F; }
+    .studio-titlebar-center { display: flex; align-items: center; gap: 10px; color: #C9CDD4; font-size: 13px; font-weight: 500; }
+    .studio-titlebar-center img { height: 20px; width: auto; }
+    .studio-body { background: #F4F4F2; }
+    .studio-headrow { display: flex; justify-content: space-between; align-items: center; padding: 18px 26px; border-bottom: 1px solid #E2E1DC; }
+    .studio-headrow h4 { font-size: 17px; font-weight: 600; color: #232426; display: flex; align-items: center; gap: 10px; }
+    .demo-pill { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; background: #E4E3DE; color: #5E6066; border-radius: 12px; padding: 4px 12px; text-transform: uppercase; }
+    .studio-panels { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid #E2E1DC; }
+    .studio-panel { padding: 22px 26px; }
+    .studio-panel:first-child { border-right: 1px solid #E2E1DC; }
+    .studio-panel-label { font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.14em; color: #8A8F98; text-transform: uppercase; margin-bottom: 10px; }
+    .studio-doc-text { font-size: 14.5px; color: #2E2F35; line-height: 1.65; }
+    .studio-chips { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .s-chip { font-size: 11px; background: #E7E6E1; color: #4A4C52; border-radius: 5px; padding: 5px 10px; }
+    .compressed-out { background: #E9EDF2; border-radius: 8px; padding: 18px; font-size: 14.5px; color: #1F3A56; line-height: 1.6; }
+    .retained-banner { margin-top: 14px; background: #E4EFE7; border-radius: 6px; padding: 10px 14px; font-size: 12.5px; color: #37584A; font-weight: 500; }
+    .studio-records { padding: 20px 26px; border-bottom: 1px solid #E2E1DC; }
+    .record-row { display: grid; grid-template-columns: 24px 1fr auto; gap: 12px; align-items: center; padding: 10px 4px; border-bottom: 1px solid #ECEBE6; font-size: 13.5px; color: #3B3D44; }
+    .record-row:last-child { border-bottom: none; }
+    .record-check { color: #557E6B; font-weight: 700; }
+    .record-status { font-family: var(--font-mono); font-size: 11px; color: #6E7683; text-transform: uppercase; letter-spacing: 0.06em; }
+    .record-status.cons { color: #8A6D3B; }
+    .studio-footrow { display: flex; justify-content: space-between; align-items: center; padding: 14px 26px; font-size: 12.5px; color: #5E6066; flex-wrap: wrap; gap: 10px; }
+    .studio-footrow b { color: #232426; font-weight: 600; }
+    .studio-workspaces { background: #FFFFFF; }
+    .studio-ws-tabs { display: flex; gap: 2px; overflow-x: auto; border-bottom: 1px solid #E7E6E1; padding: 0 18px; scrollbar-width: none; }
+    .studio-ws-tabs::-webkit-scrollbar { display: none; }
+    .ws-tab { border: none; background: none; padding: 14px 16px; font-size: 12px; color: #6E727B; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+    .ws-tab.active { color: var(--rel-blue-deep); border-bottom-color: var(--rel-blue); font-weight: 600; }
+    .ws-pane { display: none; padding: 24px 26px; }
+    .ws-pane.active { display: block; }
+    .ws-pane h5 { font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #232426; }
+    .ws-pane textarea { width: 100%; min-height: 110px; border: 1px solid #DDDCD4; border-radius: 8px; padding: 14px; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; resize: vertical; background: #FCFCFA; color: #2E2F35; outline: none; }
+    .ws-pane textarea:focus { border-color: var(--rel-blue); }
+    .ws-btn { background: #232426; color: #fff; border: none; border-radius: 6px; padding: 10px 20px; font-size: 12.5px; cursor: pointer; margin-top: 10px; }
+    .ws-btn:hover { background: var(--rel-blue); }
+    .ws-btn.secondary { background: transparent; color: #232426; border: 1px solid #C9C7BC; }
+    .ws-btn.secondary:hover { border-color: var(--rel-blue); color: var(--rel-blue-deep); background: transparent; }
+    .token-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .token-chip { font-family: var(--font-mono); font-size: 12px; background: #EDF2F8; border: 1px solid #C9D9EA; color: #2E4A66; border-radius: 4px; padding: 5px 8px; }
+    .token-chip.punct { background: #F6F0E4; border-color: #E0D3B4; color: #6B5426; }
+    .ws-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .ws-table th { text-align: left; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: #8A8F98; padding: 8px 10px; border-bottom: 2px solid #E7E6E1; }
+    .ws-table td { padding: 10px; border-bottom: 1px solid #EFEFEA; color: #3B3D44; }
+    .ws-table tr:last-child td { border-bottom: none; font-weight: 600; }
+    .ws-history { border-left: 2px solid #DDDCD4; padding-left: 20px; }
+    .ws-history-item { position: relative; padding: 12px 0; }
+    .ws-history-item::before { content: ''; position: absolute; left: -27px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--rel-blue); border: 2px solid #fff; }
+    .ws-history-item b { font-size: 13px; color: #232426; }
+    .ws-history-item p { font-size: 12px; color: #6E727B; }
+    .comparison-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .compare-card { border: 1px solid #E4E3DC; border-radius: 10px; padding: 16px; cursor: pointer; transition: all 0.2s; background: #FCFCFA; }
+    .compare-card:hover { border-color: var(--rel-blue); }
+    .compare-card.selected { border-color: var(--rel-blue); background: #EDF2F8; box-shadow: 0 0 0 3px rgba(65,104,141,0.15); }
+    .compare-card h6 { font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--rel-blue-deep); margin-bottom: 8px; }
+    .compare-card p { font-size: 12.5px; color: #3B3D44; line-height: 1.55; min-height: 76px; }
+    .compare-card span { font-size: 11px; font-family: var(--font-mono); color: #557E6B; }
+
+    /* -------------------------------------------------------------
+       15 · EDITORIAL ART DIRECTION BAND
+       ------------------------------------------------------------- */
+    .editorial-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 44px; }
+    .editorial-card { border-radius: 12px; overflow: hidden; border: 1px solid #E0DFD6; background: #fff; box-shadow: 0 10px 28px rgba(30,30,26,0.06); }
+    .editorial-art { height: 190px; position: relative; overflow: hidden; }
+    .art-paper { background: repeating-linear-gradient(178deg, #F7F6F1 0 9px, #E3E1D8 9px 10px, #FBFAF6 10px 19px); }
+    .art-paper::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 42%, rgba(65,104,141,0.14) 42.5%, rgba(65,104,141,0.05) 58%, transparent 58.5%); }
+    .art-structure { background: #EDEDE7; display: flex; align-items: flex-end; gap: 10px; padding: 0 22px 0; }
+    .art-structure i { flex: 1; background: linear-gradient(180deg, #C9CFD5, #AEB6BF); border-radius: 2px 2px 0 0; display: block; }
+    .art-prism { background: radial-gradient(circle at 30% 40%, #FFFFFF 0%, rgba(255,255,255,0) 45%), conic-gradient(from 200deg at 55% 45%, #E9E7EF, #C9D9EA, #F2E9D8, #E4EFE7, #E9E7EF); }
+    .art-prism::after { content: ''; position: absolute; top: 18%; bottom: 18%; left: 52%; width: 46%; transform: skewY(-14deg); background: linear-gradient(90deg, rgba(255,255,255,0.9), rgba(255,255,255,0)); filter: blur(2px); }
+    .art-chip { background: #1B1F25; background-image: radial-gradient(circle, #3A424E 1.3px, transparent 1.4px); background-size: 14px 14px; }
+    .art-chip::after { content: ''; position: absolute; top: 50%; left: 50%; width: 90px; height: 90px; transform: translate(-50%,-50%); border: 2px solid #557EAA; border-radius: 6px; background: #232A34; box-shadow: 0 0 0 6px #171C24, 0 0 40px rgba(85,126,170,0.35); }
+    .editorial-body { padding: 16px 18px 20px; }
+    .editorial-body span { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--rel-blue); }
+    .editorial-body h5 { font-size: 15px; font-weight: 600; margin: 6px 0; color: #232426; }
+    .editorial-body p { font-size: 12px; color: #5E6066; line-height: 1.55; }
+
+    /* -------------------------------------------------------------
+       16 · ADDITIONAL TOPICS
+       ------------------------------------------------------------- */
+    .topics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 44px; }
+    .topic-card { background: #fff; border: 1px solid #E4E3DC; border-radius: 10px; padding: 18px 18px 20px; transition: all 0.25s; }
+    .topic-card:hover { border-color: var(--rel-blue); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(46,74,102,0.12); }
+    .topic-num { font-family: var(--font-mono); font-size: 10px; color: #A9A79C; letter-spacing: 0.1em; }
+    .topic-card h5 { font-size: 14px; font-weight: 600; color: #232426; margin: 8px 0 6px; }
+    .topic-card p { font-size: 12px; color: #5E6066; line-height: 1.55; }
+
+    /* -------------------------------------------------------------
+       CLOSING
+       ------------------------------------------------------------- */
+    .closing { background: var(--canvas); text-align: center; padding: 110px 0 90px; }
+    .closing h2 { font-size: clamp(32px, 4.4vw, 54px); font-weight: 500; color: #fff; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .closing p { color: #9AA2AF; max-width: 620px; margin: 0 auto 34px; font-weight: 300; }
+    .btn-white { background: #fff; color: #0E1013; border: 1px solid #fff; padding: 14px 28px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .btn-white:hover { background: #E2E8F0; }
+    .btn-stroke { background: transparent; color: #fff; border: 1px solid #383E4B; padding: 14px 28px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .btn-stroke:hover { border-color: #79A3CE; }
+
+    /* -------------------------------------------------------------
+       FOOTER
+       ------------------------------------------------------------- */
+    .global-footer { background: #080808; padding: 56px 0 36px; border-top: 1px solid #181A1F; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; max-width: var(--content-max-width); margin: 0 auto; padding: 0 28px; }
+    .footer-copy { font-size: 12px; color: #6C727D; }
+    .footer-links { display: flex; gap: 20px; font-size: 12px; color: #8C94A0; }
+    .footer-links a:hover { color: #fff; }
+
+    /* -------------------------------------------------------------
+       RESPONSIVE
+       ------------------------------------------------------------- */
+    @media (max-width: 1024px) {
+      .sculpture-wrap, .tomo-grid, .frontier-layout, .entropy-shell { grid-template-columns: 1fr; }
+      .editorial-grid, .topics-grid { grid-template-columns: repeat(2, 1fr); }
+      .fold-timeline { grid-template-columns: repeat(3, 1fr); }
+      .atlas-pages { grid-template-columns: repeat(4, 1fr); }
+      .atlas-reps, .comparison-grid { grid-template-columns: 1fr; }
+      .correspondence-inner { grid-template-columns: 1fr; }
+      #corrSvg { display: none; }
+      .topology-stats { grid-template-columns: 1fr; }
+      .unit-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .container { padding: 0 18px; }
+      .section { padding: 72px 0; }
+      .hero { margin-top: calc(var(--nav-height) + 40px); min-height: auto; padding: 64px 18px 56px; }
+      .sub-nav { padding: 9px 16px; gap: 8px; }
+      .sub-nav-link { font-size: 11px; padding: 7px 12px; }
+      .sub-nav-mask { width: 36px; }
+      .atlas-pages { grid-template-columns: repeat(3, 1fr); }
+      .editorial-grid, .topics-grid, .waterfall-summary { grid-template-columns: 1fr; }
+      .fold-timeline { grid-template-columns: repeat(2, 1fr); }
+      .fp-stage { grid-template-columns: 1fr; gap: 24px; }
+      .fp-arrow { transform: rotate(90deg); }
+      .stress-grid { grid-template-columns: auto repeat(8, minmax(26px, 1fr)); gap: 4px; }
+      .stress-cell { height: 32px; }
+      .stress-axis-x span { font-size: 8px; }
+      .stress-axis-y { font-size: 9px; padding-right: 6px; }
+      .studio-panels { grid-template-columns: 1fr; }
+      .studio-panel:first-child { border-right: none; border-bottom: 1px solid #E2E1DC; }
+      .stress-report dl { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       GLOBAL MATTE NAVIGATION
+       ============================================================ -->
+  <header class="global-nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand" aria-label="DSRT AI Home">
+        <img src="assets/dsrt-logo.png" alt="DSRT AI Logo" class="nav-logo-img">
+        <span class="nav-brand-text">DSRT AI</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link">Overview</a></li>
+          <li><a href="llm-amplification.html" class="nav-link">LLM Amplification</a></li>
+          <li><a href="noitra-v4.html" class="nav-link">Noitra V4</a></li>
+          <li><a href="ptis.html" class="nav-link">PTIS</a></li>
+          <li><a href="context-intelligence.html" class="nav-link">Context Intelligence</a></li>
+          <li><a href="token-compression.html" class="nav-link active">Token Compression</a></li>
+          <li><a href="#studio" class="btn btn-dark" style="padding: 8px 18px; font-size: 12px;">Studio</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn" aria-label="Toggle Menu" onclick="alert('Menu: Use the on-page section navigation below the header.')">Menu</button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SUB NAVIGATION — On-page section navigation (scrollable)
+       ============================================================ -->
+  <div class="sub-nav-container">
+    <div class="sub-nav-mask start"></div>
+    <div class="sub-nav-scroll">
+      <div class="sub-nav" id="subNav">
+        <a href="#overview" class="sub-nav-link active">Overview</a>
+        <a href="#sculpture" class="sub-nav-link">Information Sculpture</a>
+        <a href="#correspondence" class="sub-nav-link">Semantic Correspondence</a>
+        <a href="#tomography" class="sub-nav-link">Information Tomography</a>
+        <a href="#topology" class="sub-nav-link">Semantic Topology</a>
+        <a href="#frontier" class="sub-nav-link">Operating Frontier</a>
+        <a href="#waterfall" class="sub-nav-link">Reduction Waterfall</a>
+        <a href="#fingerprint" class="sub-nav-link">Information Fingerprint</a>
+        <a href="#landscape" class="sub-nav-link">Computational Landscape</a>
+        <a href="#microscope" class="sub-nav-link">Transformation Microscope</a>
+        <a href="#atlas" class="sub-nav-link">Document Atlas</a>
+        <a href="#stress-testing" class="sub-nav-link">Stress-Testing Matrix</a>
+        <a href="#entropy" class="sub-nav-link">Information Entropy</a>
+        <a href="#studio" class="sub-nav-link">Compression Studio</a>
+        <a href="#topics" class="sub-nav-link">Engineering Topics</a>
+        <a href="#closing" class="sub-nav-link">Closing</a>
+      </div>
+    </div>
+    <div class="sub-nav-mask end"></div>
+  </div>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="overview">
+    <div class="hero-kicker"><span>DSRT AI</span><span>Token Compression</span></div>
+    <h1>Information can occupy less space without losing its purpose.</h1>
+    <p>Token Compression is DSRT AI's discipline of representing information in fewer tokens while preserving the meaning that computation depends on — entities, facts, constraints, dependencies, numerical values and uncertainty.</p>
+    <div class="hero-ctas">
+      <a href="#sculpture" class="btn btn-dark">Enter the laboratory
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#studio" class="btn btn-ghost">Open Compression Studio</a>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       01 · SEMANTIC COMPRESSION — INFORMATION SCULPTURE
+       ============================================================ -->
+  <section class="section bg-ivory" id="sculpture">
+    <div class="container">
+      <span class="section-tag">01 / Information Sculpture</span>
+      <h2 class="section-title">Information can occupy less space without losing its purpose.</h2>
+      <p class="section-desc">Thin sheets of information begin separated in space. Repeated structure aligns, redundant layers consolidate, and the surviving representation closes into a compact, precisely organised form — photographed as a physical architectural model, not rendered as neon.</p>
+
+      <div class="sculpture-wrap">
+        <div class="sculpture-stage" id="sculptureStage" aria-label="Animated three-dimensional information sculpture">
+          <canvas id="sculptureCanvas"></canvas>
+          <div class="stage-tools">
+            <button class="stage-btn" id="sculptureReplay">↻ Replay transformation</button>
+          </div>
+          <div class="stage-caption">Semantic representation · Architectural model study</div>
+        </div>
+        <div class="sculpture-notes">
+          <div class="note-card">
+            <h5><span class="note-num">01</span>Distributed representation</h5>
+            <p>Source information arrives as separated layers: documents, conversations, records, instructions and revisions — each structurally independent, each carrying redundancy.</p>
+          </div>
+          <div class="note-card">
+            <h5><span class="note-num">02</span>Alignment &amp; consolidation</h5>
+            <p>Repeated statements are identified and aligned. Redundant linguistic material consolidates into single authoritative representations without altering designated requirements.</p>
+          </div>
+          <div class="note-card">
+            <h5><span class="note-num">03</span>Dense representation</h5>
+            <p>The surviving information closes into a compact structure: fewer tokens, intact meaning. The transformation is representational — not deletional.</p>
+          </div>
+          <p class="disclaimer">Conceptual visual metaphor for compression. Not a literal depiction of any internal DSRT AI algorithm, and not a measured compression ratio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       02 · SEMANTIC CORRESPONDENCE MAPPING
+       ============================================================ -->
+  <section class="section bg-white" id="correspondence">
+    <div class="container">
+      <span class="section-tag">02 / Semantic Correspondence</span>
+      <h2 class="section-title">Every preserved requirement has a corresponding representation.</h2>
+      <p class="section-desc">Select an information element to trace its transformation. A thin Bézier connection animates between the source statement and its compressed representation — demonstrating traceability, not merely brevity.</p>
+
+      <div class="card-frame correspondence-shell">
+        <svg id="corrSvg" aria-hidden="true"></svg>
+        <div class="correspondence-inner">
+          <div>
+            <div class="corr-col-label">Source information</div>
+            <div id="corrSources"></div>
+          </div>
+          <div></div>
+          <div>
+            <div class="corr-col-label">Compressed representation</div>
+            <div id="corrTargets"></div>
+          </div>
+        </div>
+        <div class="corr-chips" id="corrChips"></div>
+        <div class="corr-readout">
+          <div class="corr-readout-title">Transformation trace</div>
+          <div class="corr-readout-body" id="corrReadout">Select an element to trace its transformation.</div>
+        </div>
+      </div>
+      <p class="disclaimer">Illustrative mapping. The production version supports one-to-many and many-to-one relationships — including multiple source statements consolidated into a single representation.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       03 · INFORMATION DENSITY TOMOGRAPHY
+       ============================================================ -->
+  <section class="section bg-pale-blue" id="tomography">
+    <div class="container">
+      <span class="section-tag">03 / Information Tomography</span>
+      <h2 class="section-title">Examine information beyond its surface representation.</h2>
+      <p class="section-desc">A conceptual volume of information units, inspected layer by layer. A scanning plane moves through the volume; redundant cells can be removed while designated cells reorganise into a smaller, denser volume. Drag to rotate.</p>
+
+      <div class="card-frame tomo-grid">
+        <div class="tomo-stage">
+          <canvas id="tomoCanvas" aria-label="Interactive cross-sectional information volume"></canvas>
+          <div class="tomo-badge">Cross-Sectional Information Analysis</div>
+        </div>
+        <div class="tomo-panel">
+          <h5>Interactive cross-sectional inspection</h5>
+          <div class="depth-row"><span>Inspection depth</span><strong><span id="depthValue">08</span> / Layer 8 of 8</strong></div>
+          <input type="range" class="tc-range" id="depthSlider" min="1" max="8" value="8" aria-label="Inspection depth">
+          <div class="layer-note">Slide to move the scanning plane through the volume.</div>
+          <div class="legend-list" id="tomoLegend"></div>
+          <button class="compress-btn" id="tomoCompress">Compress volume — remove redundant cells</button>
+          <p class="disclaimer" style="margin-top:14px;">Conceptual information volume, not a measured internal model representation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       04 · SEMANTIC TOPOLOGY & RELATIONSHIP PRESERVATION
+       ============================================================ -->
+  <section class="section bg-warm" id="topology">
+    <div class="container">
+      <span class="section-tag">04 / Semantic Topology</span>
+      <h2 class="section-title">Information is defined by relationships, not only individual statements.</h2>
+      <p class="section-desc">Removing a sentence may be harmless in one context and destructive in another when that sentence establishes a dependency between two facts. Compression cannot be governed by token count alone.</p>
+
+      <div class="card-frame topology-shell">
+        <div class="topology-top">
+          <div class="fig-label">Fig. — Relationship preservation</div>
+          <div class="seg-toggle" role="tablist">
+            <button class="seg-btn active" data-mode="original">Original</button>
+            <button class="seg-btn" data-mode="compressed">Compressed</button>
+            <button class="seg-btn" data-mode="invalid">Invalid policy</button>
+          </div>
+        </div>
+        <svg class="topology-canvas" id="topologySvg" viewBox="0 0 900 380" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Semantic dependency topology"></svg>
+        <div class="topology-stats">
+          <div class="tstat"><div class="tstat-label">Essential entities retained</div><div class="tstat-val" id="tstatEntities">5 / 5</div></div>
+          <div class="tstat"><div class="tstat-label">Essential relationships retained</div><div class="tstat-val" id="tstatRelationships">5 / 5</div></div>
+        </div>
+        <div class="topology-note" id="topologyNote">Secondary representation has been removed while the illustrated essential relationships remain intact.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       05 · COMPRESSION OPERATING FRONTIER
+       ============================================================ -->
+  <section class="section bg-charcoal" id="frontier">
+    <div class="container">
+      <span class="section-tag">05 / Operating Frontier</span>
+      <h2 class="section-title">The optimal representation is not always the smallest.</h2>
+      <p class="section-desc">An interactive two-dimensional operating field. Select a workload, then drag compression intensity: preservation decays along the workload-specific curve. The dashed line marks an illustrative acceptance threshold.</p>
+
+      <div class="card-frame dark frontier-shell">
+        <div class="fig-label" style="color:#77808D;">Compression operating frontier · Conceptual efficiency and preservation model</div>
+        <div class="workload-chips" id="workloadChips"></div>
+        <div class="frontier-layout">
+          <div>
+            <svg id="frontierSvg" viewBox="0 0 640 380" width="100%" role="img" aria-label="Preservation score versus reduction curve"></svg>
+          </div>
+          <div class="frontier-readouts">
+            <div class="f-readout">
+              <div class="f-readout-label">Compression intensity</div>
+              <div class="f-readout-val"><span id="fIntensity">45</span><small>% reduction</small></div>
+            </div>
+            <div class="f-readout">
+              <div class="f-readout-label">Illustrative fidelity</div>
+              <div class="f-readout-val"><span id="fFidelity">94.7</span><small>%</small></div>
+            </div>
+            <div class="f-readout">
+              <div class="f-readout-label">Operating condition</div>
+              <span class="status-pill status-ok" id="fStatus">Within threshold</span>
+            </div>
+          </div>
+        </div>
+        <div class="frontier-slider-row">
+          <label><span>Compression intensity</span><span id="fSliderLabel">45%</span></label>
+          <input type="range" class="tc-range" id="frontierSlider" min="0" max="90" value="45" style="background:#2C333C;" aria-label="Compression intensity">
+        </div>
+      </div>
+      <p class="disclaimer">Synthetic mathematical model for demonstration. Not an empirical Noitra V4 benchmark. In production, replace synthetic curves with measured data points, confidence intervals and actual evaluation thresholds.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       06 · TOKEN COMPRESSION WATERFALL
+       ============================================================ -->
+  <section class="section bg-white" id="waterfall">
+    <div class="container">
+      <span class="section-tag">06 / Reduction Accounting</span>
+      <h2 class="section-title">Understand where representational expenditure originates.</h2>
+      <p class="section-desc">A hypothetical token accounting example. Hover any transformation category to inspect a concrete text example.</p>
+
+      <div class="card-frame waterfall-shell">
+        <div class="fig-label">Representation reduction analysis · Hypothetical example</div>
+        <div class="waterfall-wrap" id="waterfallWrap">
+          <svg id="waterfallSvg" viewBox="0 0 760 330" width="100%" role="img" aria-label="Waterfall chart of token reductions"></svg>
+          <div class="waterfall-tooltip" id="waterfallTooltip"></div>
+        </div>
+        <div class="waterfall-summary">
+          <div class="wf-metric"><span>Original tokens</span><strong>10,000</strong></div>
+          <div class="wf-metric"><span>Resulting tokens</span><strong>5,500</strong></div>
+          <div class="wf-metric"><span>Illustrative reduction</span><strong class="green">45%</strong></div>
+        </div>
+      </div>
+      <p class="disclaimer">Values are hypothetical. Production measurements must avoid double-counting reductions when transformation categories overlap.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       07 · INFORMATION FINGERPRINT
+       ============================================================ -->
+  <section class="section bg-lavender" id="fingerprint">
+    <div class="container">
+      <span class="section-tag">07 / Information Fingerprint</span>
+      <h2 class="section-title">Different representations. Corresponding information.</h2>
+      <p class="section-desc">Each angular segment represents a designated information category. Select a category to inspect its correspondence across representations, or switch to information-loss mode to observe a preservation failure.</p>
+
+      <div class="card-frame fingerprint-shell">
+        <div class="fp-top">
+          <div class="fig-label">Information fingerprint comparison</div>
+          <div class="fp-mode" role="tablist">
+            <button class="active" data-mode="preserved">Preserved</button>
+            <button data-mode="loss">Information loss</button>
+          </div>
+        </div>
+        <div class="fp-stage">
+          <div class="fp-circle-wrap">
+            <svg id="fingerprintA" viewBox="0 0 260 260" width="100%" style="max-width:260px;" role="img" aria-label="Original information fingerprint"></svg>
+            <h6>Original information</h6>
+          </div>
+          <div class="fp-arrow">→</div>
+          <div class="fp-circle-wrap">
+            <svg id="fingerprintB" viewBox="0 0 260 260" width="100%" style="max-width:260px;" role="img" aria-label="Compressed information fingerprint"></svg>
+            <h6>Compressed information</h6>
+          </div>
+        </div>
+        <div class="fp-legend" id="fpLegend"></div>
+        <div class="fp-status" id="fpStatus">All illustrated information categories remain represented.</div>
+      </div>
+      <p class="disclaimer">Conceptual fingerprint, not a cryptographic hash or actual semantic embedding.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       08 · COMPUTATIONAL EXPENDITURE LANDSCAPE
+       ============================================================ -->
+  <section class="section bg-white" id="landscape">
+    <div class="container">
+      <span class="section-tag">08 / Computational Landscape</span>
+      <h2 class="section-title">Compression operates within a multidimensional computational space.</h2>
+      <p class="section-desc">A wireframe surface relating compression intensity, processing overhead and net expenditure. It rises from a flat plane as you arrive; a marker travels the surface. The lowest-cost region is acceptable only when preservation conditions are satisfied. Drag to orbit.</p>
+
+      <div class="card-frame landscape-shell">
+        <div class="landscape-stage">
+          <canvas id="landscapeCanvas" aria-label="Interactive three-dimensional mathematical surface"></canvas>
+          <div class="landscape-badge">Net expenditure surface</div>
+          <div class="landscape-caption">Illustrative mathematical surface. Actual optimisation landscapes require measured workloads.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       09 · SEMANTIC TRANSFORMATION MICROSCOPE
+       ============================================================ -->
+  <section class="section bg-ivory" id="microscope">
+    <div class="container">
+      <span class="section-tag">09 / Transformation Microscope</span>
+      <h2 class="section-title">Examine compression at the level of individual expressions.</h2>
+      <p class="section-desc">Inspect a transformation at sentence, phrase and information-unit levels — actual typography, magnified like a microscope changing objective lenses.</p>
+
+      <div class="card-frame microscope-shell">
+        <div class="micro-tabs" role="tablist">
+          <button class="micro-tab" data-level="sentence">Sentence</button>
+          <button class="micro-tab active" data-level="phrase">Phrase</button>
+          <button class="micro-tab" data-level="information">Information</button>
+        </div>
+        <div class="micro-stage">
+          <div class="micro-label">Source representation</div>
+
+          <div class="micro-view" id="view-sentence">
+            <p class="sentence-view"><span class="hl-a">The system is required to</span> <span class="hl-b">retry</span> <span class="hl-b">failed requests</span> <span class="hl-c">no more than</span> <span class="hl-d">three times</span>.</p>
+          </div>
+
+          <div class="micro-view" id="view-phrase" style="display:none;">
+            <div class="phrase-row">
+              <div class="phrase-chip pc-a"><small>Modality</small>The system is required to</div>
+              <div class="phrase-chip pc-b"><small>Action</small>retry</div>
+              <div class="phrase-chip pc-b"><small>Object</small>failed requests</div>
+              <div class="phrase-chip pc-c"><small>Constraint</small>no more than</div>
+              <div class="phrase-chip pc-d"><small>Limit</small>three times</div>
+            </div>
+          </div>
+
+          <div class="micro-view" id="view-information" style="display:none;">
+            <div class="unit-grid">
+              <div class="unit-card"><h6>Information unit 01 · Action</h6><p>Retry</p></div>
+              <div class="unit-card"><h6>Information unit 02 · Object</h6><p>failed requests</p></div>
+              <div class="unit-card"><h6>Information unit 03 · Bound</h6><p>≤ 3 times</p></div>
+            </div>
+          </div>
+
+          <div class="micro-label">Transformed representation</div>
+          <p class="sentence-view" style="font-size:clamp(16px,1.6vw,20px);">Retry failed requests at most 3 times.</p>
+
+          <div class="micro-actions">
+            <button class="btn btn-dark" id="microReconstruct" style="padding:12px 22px;">Reconstruct from designated units</button>
+          </div>
+          <div class="micro-final" id="microFinal"><strong style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;display:block;margin-bottom:6px;color:#41688D;">Reconstructed</strong>Retry failed requests at most 3 times.</div>
+        </div>
+        <p class="disclaimer" style="margin-top:16px;">Illustrative linguistic transformation. Mandatory meaning must be retained in the full task context.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       10 · DOCUMENT-SCALE COMPRESSION ATLAS
+       ============================================================ -->
+  <section class="section bg-steel" id="atlas">
+    <div class="container">
+      <span class="section-tag">10 / Document Atlas</span>
+      <h2 class="section-title">Representation efficiency across extensive information environments.</h2>
+      <p class="section-desc">An illustrative 12-page document, consolidated into three representations. Select a representation to trace every contributing page back to its original wording.</p>
+
+      <div class="card-frame atlas-shell">
+        <div class="fig-label">Document representation atlas · Illustrative 12-page document</div>
+        <div class="atlas-pages" id="atlasPages"></div>
+        <div class="atlas-flow">↓ ↓ ↓</div>
+        <div class="atlas-reps" id="atlasReps"></div>
+        <div class="atlas-legend">
+          <span><i class="sw" style="background:#D8DDE4;"></i>General text</span>
+          <span><i class="sw" style="background:#748F80;"></i>Facts</span>
+          <span><i class="sw" style="background:#8A7E9E;"></i>Dependencies</span>
+          <span><i class="sw" style="background:#B29B76;"></i>Constraints</span>
+        </div>
+        <div class="atlas-excerpt" id="atlasExcerpt"><strong>Source trace</strong>Select a representation to reveal the source pages and original wording it consolidates.</div>
+      </div>
+      <p class="disclaimer">Illustrative document environment. Not a claim of any fixed document compression ratio; production pipelines must be evaluated per corpus.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       11 · STRESS-TESTING MATRIX
+       ============================================================ -->
+  <section class="section bg-charcoal" id="stress-testing">
+    <div class="container">
+      <span class="section-tag">11 / Stress Testing</span>
+      <h2 class="section-title">Evaluate compression against different computational demands.</h2>
+      <p class="section-desc">Each cell appears as though an evaluation experiment is being conducted. Select any cell to open its evaluation report.</p>
+
+      <div class="card-frame dark stress-shell">
+        <div class="fig-label" style="color:#77808D;">Representation stress-testing matrix · Synthetic evaluation scenario</div>
+        <div class="stress-axis-y" id="stressRows"></div>
+        <div class="stress-grid" id="stressGrid"></div>
+        <div class="stress-axis-x" id="stressCols"></div>
+        <div class="stress-x-label">Compression intensity</div>
+        <div class="stress-legend">
+          <span><i class="sw cell-ok"></i>Accepted</span>
+          <span><i class="sw cell-review"></i>Review required</span>
+          <span><i class="sw cell-bad"></i>Insufficient</span>
+        </div>
+        <div class="stress-report" id="stressReport">
+          <h6>Evaluation report</h6>
+          <p style="color:#77808D;">Select a cell in the matrix to inspect the experiment.</p>
+        </div>
+      </div>
+      <p class="disclaimer">Illustrative classifications only. No measured workload-specific compression limits are asserted. In production, clicking a cell opens the full report: input, transformation, preservation criteria, observed failures and final decision.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       12 · INFORMATION ENTROPY & PREDICTABILITY
+       ============================================================ -->
+  <section class="section bg-white" id="entropy">
+    <div class="container">
+      <span class="section-tag">12 / Mathematical Foundations</span>
+      <h2 class="section-title">Repetition, predictability and information representation.</h2>
+      <p class="section-desc">Shannon entropy describes the uncertainty associated with a probability distribution. A highly predictable distribution has lower entropy than a uniform distribution across the same symbols.</p>
+
+      <div class="card-frame entropy-shell">
+        <div>
+          <div class="entropy-formula">H(X) = − Σ<sub>i</sub> p(x<sub>i</sub>) · log₂ p(x<sub>i</sub>)</div>
+          <p class="section-desc" style="font-size:14px; margin-bottom:18px;">Drag the probability of symbol A. The entropy of the distribution updates in real time.</p>
+          <div class="entropy-readouts">
+            <div><span>Shannon entropy</span><strong><span id="entropyValue">1.357</span> bits</strong></div>
+            <div><span>Most probable symbol</span><strong><span id="entropyTop">70</span>%</strong></div>
+          </div>
+          <input type="range" class="tc-range" id="entropySlider" min="25" max="97" value="70" aria-label="Probability of symbol A">
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:#8A8F98; font-family:var(--font-mono);"><span>Uniform · 25%</span><span>Deterministic · 97%</span></div>
+        </div>
+        <div>
+          <div class="fig-label" style="margin-bottom:10px;">Information uncertainty experiment</div>
+          <div class="entropy-bars" id="entropyBars"></div>
+          <div class="entropy-warning">
+            <strong>Important distinction</strong>
+            Shannon entropy does not directly measure semantic importance, reasoning capability or task-critical information. DSRT AI's semantic compressor does not simply implement Shannon entropy calculations — this section establishes the mathematical intuition of information representation only.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       13 · CINEMATIC — INFORMATION FOLDING
+       ============================================================ -->
+  <section class="section bg-warm" id="folding" style="border-top: 1px solid #E0DFD6; border-bottom: 1px solid #E0DFD6;">
+    <div class="container">
+      <span class="section-tag">13 / Cinematic Sequence</span>
+      <h2 class="section-title">A more efficient form of information.</h2>
+      <div class="folding-stage" id="foldingStage" data-state="open" aria-label="Conceptual folding of an information-bearing surface into a compact architectural form">
+        <svg class="fold-inner" viewBox="0 0 760 300" width="90%" style="max-width:760px;" role="img">
+          <g stroke="#B9C4CE" stroke-width="1.4" stroke-linejoin="round">
+            <polygon points="60,190 190,120 320,190 190,255" fill="#F2F0EA"/>
+            <polygon points="190,120 320,55 450,125 320,190" fill="#E4E8ED"/>
+            <polygon points="320,190 450,125 450,240 320,268" fill="#C9CFD9"/>
+            <polygon points="320,55 450,125 580,60 450,-8" fill="#EDEFF3"/>
+            <polygon points="450,125 580,60 580,175 450,240" fill="#AEB9C6"/>
+            <polygon points="580,60 720,128 720,196 580,175" fill="#F4F3EF"/>
+          </g>
+          <g stroke="#8C99A8" stroke-width="1" opacity="0.7">
+            <line x1="110" y1="188" x2="170" y2="152"/>
+            <line x1="128" y1="202" x2="188" y2="166"/>
+            <line x1="146" y1="216" x2="206" y2="180"/>
+            <line x1="355" y1="205" x2="430" y2="168"/>
+            <line x1="355" y1="225" x2="430" y2="190"/>
+            <line x1="470" y1="142" x2="560" y2="98"/>
+            <line x1="470" y1="162" x2="560" y2="122"/>
+          </g>
+        </svg>
+        <div class="fold-caption">Information · Understanding · Representation</div>
+      </div>
+      <div class="fold-timeline">
+        <div class="fold-step"><b>0–2s</b><p>A continuous information-bearing surface enters the frame.</p></div>
+        <div class="fold-step"><b>2–4s</b><p>The surface separates into structured geometric regions.</p></div>
+        <div class="fold-step"><b>4–6s</b><p>Equivalent information regions align.</p></div>
+        <div class="fold-step"><b>6–8s</b><p>The surface folds into a compact architectural form.</p></div>
+        <div class="fold-step"><b>8–10s</b><p>The camera rotates around the final representation.</p></div>
+        <div class="fold-step"><b>10–12s</b><p>The section heading and explanatory text appear.</p></div>
+      </div>
+      <p class="disclaimer">Conceptual visual metaphor for compression — not a literal depiction of the internal DSRT AI algorithm. Realistic shadows, orthographic perspective and restrained physical materials.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       14 · COMPRESSION STUDIO
+       ============================================================ -->
+  <section class="section bg-ivory" id="studio">
+    <div class="container">
+      <span class="section-tag">14 / Compression Studio</span>
+      <h2 class="section-title">The engineering environment for representation analysis.</h2>
+      <p class="section-desc">A working demonstration of the DSRT AI Compression Studio. All transformations are predefined browser-side examples — no proprietary engine is connected and no live model execution occurs.</p>
+
+      <div class="studio-shell">
+        <!-- Window chrome -->
+        <div class="studio-titlebar">
+          <div class="traffic"><span class="tl tl-r"></span><span class="tl tl-y"></span><span class="tl tl-g"></span></div>
+          <div class="studio-titlebar-center"><img src="assets/dsrt-logo.png" alt="DSRT AI"> DSRT AI — Compression Studio</div>
+          <div style="width:52px;"></div>
+        </div>
+        <!-- Representation analysis head -->
+        <div class="studio-body">
+          <div class="studio-headrow">
+            <h4>▤ Representation analysis</h4>
+            <span class="demo-pill">Demonstration</span>
+          </div>
+          <div class="studio-panels">
+            <div class="studio-panel">
+              <div class="studio-panel-label">Original document</div>
+              <p class="studio-doc-text">The proposed system must ensure that all incoming requests are authenticated before being processed by the application. Authentication failures must result in an HTTP 401 response.</p>
+              <div class="studio-chips"><span class="s-chip">Authentication</span><span class="s-chip">Request processing</span><span class="s-chip">HTTP status</span></div>
+            </div>
+            <div class="studio-panel">
+              <div class="studio-panel-label">Compressed representation</div>
+              <div class="compressed-out">Authenticate all incoming requests before processing. Authentication failure → HTTP 401.</div>
+              <div class="retained-banner">3 designated requirements retained</div>
+            </div>
+          </div>
+          <div class="studio-records">
+            <div class="studio-panel-label">Transformation record</div>
+            <div class="record-row"><span class="record-check">✓</span>Mandatory authentication<span class="record-status">Preserved</span></div>
+            <div class="record-row"><span class="record-check">✓</span>Execution ordering<span class="record-status">Preserved</span></div>
+            <div class="record-row"><span class="record-check">✓</span>Exact HTTP response code<span class="record-status">Preserved</span></div>
+            <div class="record-row"><span class="record-check">✓</span>Redundant linguistic material<span class="record-status cons">Consolidated</span></div>
+          </div>
+          <div class="studio-footrow">
+            <span><b>Representation review completed</b></span>
+            <span>Illustrative integrity check passed</span>
+          </div>
+          <!-- Workspaces -->
+          <div class="studio-workspaces">
+            <div class="studio-ws-tabs" role="tablist" id="wsTabs">
+              <button class="ws-tab active" data-pane="ws-source">Source editor</button>
+              <button class="ws-tab" data-pane="ws-tokens">Token inspector</button>
+              <button class="ws-tab" data-pane="ws-correspondence">Semantic correspondence</button>
+              <button class="ws-tab" data-pane="ws-preservation">Preservation inspector</button>
+              <button class="ws-tab" data-pane="ws-comparison">Compression comparison</button>
+              <button class="ws-tab" data-pane="ws-ledger">Computational ledger</button>
+              <button class="ws-tab" data-pane="ws-history">Transformation history</button>
+              <button class="ws-tab" data-pane="ws-export">Export</button>
+            </div>
+
+            <div class="ws-pane active" id="ws-source">
+              <h5>Source editor</h5>
+              <textarea id="wsSourceText" spellcheck="false">The proposed system must ensure that all incoming requests are authenticated before being processed by the application. Authentication failures must result in an HTTP 401 response.</textarea>
+              <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+                <button class="ws-btn" id="wsAnalyse">Analyse representation</button>
+                <button class="ws-btn secondary" id="wsLoadExample">Load contract example</button>
+              </div>
+              <div class="micro-final" id="wsSourceResult" style="margin-top:16px;"><strong style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;display:block;margin-bottom:6px;color:#41688D;">Compressed representation</strong><span id="wsSourceResultText"></span></div>
+            </div>
+
+            <div class="ws-pane" id="ws-tokens">
+              <h5>Token inspector — boundary view</h5>
+              <p style="font-size:13px; color:#5E6066;">Tokenizer boundaries for the compressed representation (illustrative split):</p>
+              <div class="token-chips" id="tokenChips"></div>
+            </div>
+
+            <div class="ws-pane" id="ws-correspondence">
+              <h5>Semantic correspondence</h5>
+              <table class="ws-table">
+                <thead><tr><th>Source span</th><th>Representation</th><th>Relationship</th></tr></thead>
+                <tbody>
+                  <tr><td>“all incoming requests are authenticated”</td><td>“Authenticate all incoming requests”</td><td>Direct preservation</td></tr>
+                  <tr><td>“before being processed by the application”</td><td>“before processing”</td><td>Ordering preserved</td></tr>
+                  <tr><td>“Authentication failures must result in an HTTP 401 response”</td><td>“Authentication failure → HTTP 401”</td><td>Exact code retained</td></tr>
+                  <tr><td>“The proposed system must ensure that”</td><td>— (consolidated)</td><td>Redundant modality removed</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ws-pane" id="ws-preservation">
+              <h5>Preservation inspector</h5>
+              <table class="ws-table">
+                <thead><tr><th>Requirement</th><th>Class</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Mandatory authentication</td><td>Constraint</td><td>Preserved</td></tr>
+                  <tr><td>Execution ordering</td><td>Dependency</td><td>Preserved</td></tr>
+                  <tr><td>Exact HTTP response code</td><td>Numerical / literal</td><td>Preserved</td></tr>
+                  <tr><td>Linguistic framing</td><td>Secondary</td><td>Consolidated</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="ws-pane" id="ws-comparison">
+              <h5>Compression comparison</h5>
+              <div class="comparison-grid" id="comparisonGrid"></div>
+            </div>
+
+            <div class="ws-pane" id="ws-ledger">
+              <h5>Computational ledger</h5>
+              <table class="ws-table">
+                <thead><tr><th>Stage</th><th>Operation</th><th>Cost</th></tr></thead>
+                <tbody>
+                  <tr><td>01</td><td>Transformation</td><td>0.8 ms</td></tr>
+                  <tr><td>02</td><td>Correspondence tracing</td><td>0.4 ms</td></tr>
+                  <tr><td>03</td><td>Preservation check</td><td>0.6 ms</td></tr>
+                  <tr><td>04</td><td>Verification pass</td><td>1.1 ms</td></tr>
+                  <tr><td>05</td><td>Output assembly</td><td>0.3 ms</td></tr>
+                  <tr><td>Σ</td><td>Total representational overhead</td><td>3.2 ms</td></tr>
+                </tbody>
+              </table>
+              <p class="disclaimer">Placeholder browser-measured figures for demonstration. Production values must come from verified DSRT AI experiments.</p>
+            </div>
+
+            <div class="ws-pane" id="ws-history">
+              <h5>Transformation history</h5>
+              <div class="ws-history">
+                <div class="ws-history-item"><b>Pass 01 — Raw ingestion</b><p>Source document parsed; 5 information units identified.</p></div>
+                <div class="ws-history-item"><b>Pass 02 — Redundancy consolidation</b><p>Linguistic framing consolidated. Representation −18%.</p></div>
+                <div class="ws-history-item"><b>Pass 03 — Constraint validation</b><p>Designated requirements verified. Illustrative fidelity 94.7%.</p></div>
+                <div class="ws-history-item"><b>Pass 04 — Final representation</b><p>Authenticate all incoming requests before processing. Authentication failure → HTTP 401.</p></div>
+              </div>
+            </div>
+
+            <div class="ws-pane" id="ws-export">
+              <h5>Export representation</h5>
+              <p style="font-size:13px; color:#5E6066; margin-bottom:12px;">Copy or download the transformation record as structured JSON.</p>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="ws-btn" id="wsCopyJson">Copy JSON</button>
+                <button class="ws-btn secondary" id="wsDownloadJson">Download .json</button>
+              </div>
+              <pre id="wsExportPreview" style="margin-top:14px; background:#171A1D; color:#C9E4C9; border-radius:8px; padding:16px; font-size:11px; overflow:auto; max-height:220px;"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="disclaimer">Interactive demonstration using predefined documents. The actual proprietary compression engine has not been inspected or connected. Any published performance measurements must come from verified DSRT AI experiments.</p>
+    </div>
+  </section>
+
+  
+
+  <!-- ============================================================
+       CLOSING
+       ============================================================ -->
+  <section class="closing" id="closing">
+    <div class="container">
+      <span class="section-tag" style="color:#8FB3D9;">DSRT AI | Token Compression</span>
+      <h2>Compression is a discipline<br>of meaning.</h2>
+      <p>Efficient representation is not the removal of information — it is the reorganisation of information around what computation actually requires.</p>
+      <div class="hero-ctas">
+        <a href="noitra-v4.html" class="btn-white">Explore Noitra V4</a>
+        <a href="context-intelligence.html" class="btn-stroke">Context Intelligence</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="global-footer">
+    <div class="footer-inner">
+      <div class="nav-brand">
+        <img src="assets/dsrt-logo.png" alt="DSRT AI" class="nav-logo-img" style="height:24px;">
+        <span class="footer-copy">© 2026 DSRT AI. All rights reserved. Token Compression — illustrative demonstrations; synthetic data.</span>
+      </div>
+      <div class="footer-links">
+        <a href="llm-amplification.html">Amplification</a>
+        <a href="noitra-v4.html">Noitra V4</a>
+        <a href="ptis.html">PTIS</a>
+        <a href="context-intelligence.html">Context Intelligence</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Three.js is lazy-loaded on demand by the script below -->
+  <script>
+  /* =============================================================
+     DSRT AI — Token Compression · Client-side controllers
+     All visualisations are illustrative; numerical examples synthetic.
+     ============================================================= */
+  const easeInOut = t => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---------- Lazy Three.js loader ---------- */
+  let threePromise = null;
+  function loadThree() {
+    if (threePromise) return threePromise;
+    threePromise = new Promise((resolve, reject) => {
+      if (window.THREE) return resolve(window.THREE);
+      const s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      s.onload = () => resolve(window.THREE);
+      s.onerror = () => reject(new Error('Three.js failed to load'));
+      document.head.appendChild(s);
+    });
+    return threePromise;
+  }
+
+  /* ---------- Manual orbit helper (no OrbitControls dependency) ---------- */
+  function attachOrbit(canvas, target, opts) {
+    opts = opts || {};
+    let dragging = false, px = 0, py = 0;
+    const rot = { x: target.rotation.x, y: target.rotation.y };
+    canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+      rot.y += dx * 0.006; rot.x = clamp(rot.x + dy * 0.004, -0.7, 0.9);
+      target.rotation.y = rot.y; target.rotation.x = rot.x;
+    });
+    const end = () => { dragging = false; };
+    canvas.addEventListener('pointerup', end);
+    canvas.addEventListener('pointercancel', end);
+    return rot;
+  }
+
+  /* =============================================================
+     01 · INFORMATION SCULPTURE (Three.js)
+     ============================================================= */
+  function initSculpture() {
+    const canvas = document.getElementById('sculptureCanvas');
+    const stage = document.getElementById('sculptureStage');
+    if (!canvas || !stage) return;
+    loadThree().then(THREE => {
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 200);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+        const key = new THREE.DirectionalLight(0xffffff, 0.85); key.position.set(6, 10, 8); scene.add(key);
+        const fill = new THREE.DirectionalLight(0xdfe8f2, 0.4); fill.position.set(-6, 3, -4); scene.add(fill);
+
+        const SHEETS = 12, REDUNDANT = [2, 5, 8, 10];
+        const group = new THREE.Group(); scene.add(group);
+        const sheets = [];
+        const sheetGeo = new THREE.PlaneGeometry(9.5, 6.4);
+        const edgeMat = new THREE.LineBasicMaterial({ color: 0x9aa7b4, transparent: true, opacity: 0.9 });
+
+        for (let i = 0; i < SHEETS; i++) {
+          const isRed = REDUNDANT.includes(i);
+          const mat = new THREE.MeshStandardMaterial({
+            color: isRed ? 0xe9e7df : 0xf7f6f1,
+            roughness: 0.92, metalness: 0.02,
+            transparent: true, opacity: 1, side: THREE.DoubleSide
+          });
+          const mesh = new THREE.Mesh(sheetGeo, mat);
+          const edges = new THREE.LineSegments(new THREE.EdgesGeometry(sheetGeo), edgeMat.clone());
+          mesh.add(edges);
+          // typographic suggestion lines
+          const lineGroup = new THREE.Group();
+          for (let l = 0; l < 6; l++) {
+            const w = 2.2 + Math.random() * 4.6;
+            const lg = new THREE.PlaneGeometry(w, 0.11);
+            const lm = new THREE.MeshBasicMaterial({ color: isRed ? 0xb9b4a4 : 0x7f8ea0, transparent: true, opacity: 0 });
+            const line = new THREE.Mesh(lg, lm);
+            line.position.set((Math.random() - 0.5) * 3.4, 2.1 - l * 0.82, 0.02);
+            lineGroup.add(line);
+          }
+          mesh.add(lineGroup);
+          group.add(mesh);
+          sheets.push({ mesh, mat, edges: edges.material, lines: lineGroup.children.map(c => c.material), isRed, index: i });
+        }
+
+        const scatter = i => ({ y: (SHEETS - i) * 1.55 - 8.5, x: (Math.random() - 0.5) * 1.6, z: (Math.random() - 0.5) * 1.4, ry: (Math.random() - 0.5) * 0.22 });
+        sheets.forEach(s => {
+          const sc = scatter(s.index);
+          s.mesh.position.set(sc.x, sc.y, sc.z);
+          s.mesh.rotation.set(-Math.PI / 2.35, 0, sc.ry);
+          s.scatter = sc;
+        });
+
+        camera.position.set(0, 9.5, 24.5);
+        camera.lookAt(0, 0, 0);
+
+        let start = performance.now();
+        const DURATION = 8000;
+        let playing = true;
+        document.getElementById('sculptureReplay').addEventListener('click', () => { start = performance.now(); playing = true; });
+
+        function resize() {
+          const w = stage.clientWidth, h = stage.clientHeight;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h; camera.updateProjectionMatrix();
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        function frame(now) {
+          requestAnimationFrame(frame);
+          let t = playing ? clamp((now - start) / DURATION, 0, 1) : 1;
+          const e = easeInOut(t);
+          sheets.forEach(s => {
+            const targetY = (SHEETS - s.index) * 0.36 - 2.1;
+            const targetX = 0, targetZ = 0;
+            s.mesh.position.y = s.scatter.y + (targetY - s.scatter.y) * e;
+            s.mesh.position.x = s.scatter.x * (1 - e);
+            s.mesh.position.z = s.scatter.z * (1 - e);
+            s.mesh.rotation.z = s.scatter.ry * (1 - e);
+            s.mesh.rotation.x = (-Math.PI / 2.35) + (-Math.PI / 2 + Math.PI / 2.35) * e;
+            // redundancy dissolves in the second half
+            const dissolve = s.isRed ? clamp((e - 0.45) / 0.4, 0, 1) : 0;
+            s.mat.opacity = 1 - dissolve;
+            s.edges.opacity = 0.9 * (1 - dissolve);
+            if (s.isRed) s.mesh.scale.setScalar(1 - dissolve * 0.35);
+            // typography reveals early, fades late
+            const reveal = clamp((e - 0.08) / 0.25, 0, 1);
+            const fade = s.isRed ? 1 - dissolve : clamp((e - 0.78) / 0.2, 0, 1);
+            s.lines.forEach(lm => { lm.opacity = reveal * (1 - fade * 0.85) * 0.85; });
+          });
+          // 15–20° perspective rotation across the transformation
+          const az = (-9 + e * 18) * (Math.PI / 180);
+          camera.position.set(Math.sin(az) * 24.5, 9.5 - e * 2.4, Math.cos(az) * 24.5);
+          camera.lookAt(0, -0.5, 0);
+          group.rotation.y = Math.sin(now * 0.00012) * 0.04;
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(frame);
+      } catch (err) {
+        stage.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:auto 16px 40px 16px;font-size:12px;color:#8A8F98;">WebGL unavailable — the transformation cannot be rendered in this browser.</p>');
+      }
+    }).catch(() => {
+      stage.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:auto 16px 40px 16px;font-size:12px;color:#8A8F98;">3D engine failed to load. Check network access to the CDN.</p>');
+    });
+  }
+
+  /* =============================================================
+     02 · SEMANTIC CORRESPONDENCE
+     ============================================================= */
+  const corrData = [
+    { cat: 'Threshold', src: 'Reporting tasks exceeding 30 seconds must be moved to the background worker.', targets: [0] },
+    { cat: 'Database', src: 'PostgreSQL is the required system of record for the reporting service.', targets: [1] },
+    { cat: 'Security', src: 'All connections require strict TLS encryption in transit and at rest.', targets: [2] },
+    { cat: 'Dependency', src: 'The worker depends on report-aggregation service v2 for rollups.', targets: [0, 3] },
+    { cat: 'Budget', src: 'Approved allocation is $800, superseding the initial $500 estimate.', targets: [4] }
+  ];
+  const corrTargets = [
+    'Reporting >30s → background worker',
+    'PostgreSQL required',
+    'Strict TLS required',
+    'Depends on aggregation service v2',
+    'Budget $800 (approved revision)'
+  ];
+  function initCorrespondence() {
+    const srcWrap = document.getElementById('corrSources');
+    const tgtWrap = document.getElementById('corrTargets');
+    const svg = document.getElementById('corrSvg');
+    const chips = document.getElementById('corrChips');
+    const readout = document.getElementById('corrReadout');
+    if (!srcWrap) return;
+
+    srcWrap.innerHTML = corrData.map((d, i) => `<div class="corr-item" data-src="${i}"><small>${d.cat}</small>${d.src}</div>`).join('');
+    tgtWrap.innerHTML = corrTargets.map((t, i) => `<div class="corr-item corr-target" data-tgt="${i}"><small>Representation ${String(i + 1).padStart(2, '0')}</small>${t}</div>`).join('');
+    chips.innerHTML = ['All', ...new Set(corrData.map(d => d.cat))].map(c => `<button class="chip${c === 'All' ? ' active' : ''}" data-cat="${c}">${c}</button>`).join('');
+
+    const srcItems = [...srcWrap.children];
+    const tgtItems = [...tgtWrap.children];
+    let activeCat = 'All';
+
+    function clearMarks() {
+      srcItems.forEach(el => el.classList.remove('selected'));
+      tgtItems.forEach(el => el.classList.remove('target-hit'));
+      svg.innerHTML = '';
+    }
+    function drawPath(fromEl, toEl) {
+      const host = svg.getBoundingClientRect();
+      const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+      const x1 = a.right - host.left, y1 = a.top + a.height / 2 - host.top;
+      const x2 = b.left - host.left, y2 = b.top + b.height / 2 - host.top;
+      const mx = (x1 + x2) / 2;
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#41688D');
+      path.setAttribute('stroke-width', '2');
+      path.setAttribute('stroke-dasharray', '6 5');
+      path.style.transition = 'opacity 0.3s';
+      svg.appendChild(path);
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = len;
+      path.style.strokeDashoffset = len;
+      requestAnimationFrame(() => { path.style.transition = 'stroke-dashoffset 0.7s ease'; path.style.strokeDashoffset = '0'; });
+    }
+    function selectSource(i) {
+      clearMarks();
+      srcItems[i].classList.add('selected');
+      corrData[i].targets.forEach(ti => { tgtItems[ti].classList.add('target-hit'); drawPath(srcItems[i], tgtItems[ti]); });
+      readout.innerHTML = `<strong>${corrData[i].cat}</strong> — ${corrData[i].src}<br><span class="arrow">→</span> ${corrData[i].targets.map(t => corrTargets[t]).join(' · ')}`;
+    }
+    function selectTarget(i) {
+      clearMarks();
+      tgtItems[i].classList.add('target-hit');
+      const sources = corrData.map((d, idx) => d.targets.includes(i) ? idx : -1).filter(x => x >= 0);
+      sources.forEach(si => { srcItems[si].classList.add('selected'); drawPath(srcItems[si], tgtItems[i]); });
+      readout.innerHTML = `<strong>Representation ${String(i + 1).padStart(2, '0')}</strong> consolidates:<br>${sources.map(si => corrData[si].src).join('<br>')}`;
+    }
+    srcItems.forEach((el, i) => el.addEventListener('click', () => selectSource(i)));
+    tgtItems.forEach((el, i) => el.addEventListener('click', () => selectTarget(i)));
+    chips.addEventListener('click', e => {
+      const btn = e.target.closest('.chip'); if (!btn) return;
+      activeCat = btn.dataset.cat;
+      chips.querySelectorAll('.chip').forEach(c => c.classList.toggle('active', c === btn));
+      srcItems.forEach((el, i) => { el.style.opacity = (activeCat === 'All' || corrData[i].cat === activeCat) ? '1' : '0.28'; });
+    });
+    window.addEventListener('resize', clearMarks);
+    selectSource(0);
+  }
+
+  /* =============================================================
+     03 · INFORMATION TOMOGRAPHY (Three.js)
+     ============================================================= */
+  function initTomography() {
+    const canvas = document.getElementById('tomoCanvas');
+    if (!canvas) return;
+    const legendWrap = document.getElementById('tomoLegend');
+    const depthSlider = document.getElementById('depthSlider');
+    const depthValue = document.getElementById('depthValue');
+    const compressBtn = document.getElementById('tomoCompress');
+
+    const categories = [
+      { name: 'Requirements', color: 0x557EAA, css: '#557EAA', show: true },
+      { name: 'Facts', color: 0x748F80, css: '#748F80', show: true },
+      { name: 'Relationships', color: 0x8A7E9E, css: '#8A7E9E', show: true },
+      { name: 'Redundancy', color: 0xC7CDD6, css: '#C7CDD6', show: true }
+    ];
+    legendWrap.innerHTML = categories.map((c, i) => `<label class="legend-item"><input type="checkbox" checked data-cat="${i}"><span class="legend-swatch" style="background:${c.css}"></span>${c.name}</label>`).join('');
+
+    loadThree().then(THREE => {
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+        camera.position.set(13, 11, 15);
+        camera.lookAt(0, 0, 0);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+        const dl = new THREE.DirectionalLight(0xffffff, 0.65); dl.position.set(5, 10, 7); scene.add(dl);
+
+        const group = new THREE.Group(); scene.add(group);
+        const LAYERS = 8, GRID = 6;
+        const cellGeo = new THREE.BoxGeometry(0.72, 0.34, 0.72);
+        const cells = [];
+        // deterministic pseudo-random for stable layout
+        let seed = 42; const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+        for (let layer = 0; layer < LAYERS; layer++) {
+          for (let x = 0; x < GRID; x++) {
+            for (let z = 0; z < GRID; z++) {
+              const r = rand();
+              let cat = r < 0.28 ? 0 : r < 0.52 ? 1 : r < 0.72 ? 2 : 3;
+              if (layer === LAYERS - 1 && rand() < 0.5) cat = 0; // top layer requirement-heavy
+              const mat = new THREE.MeshStandardMaterial({ color: categories[cat].color, roughness: 0.85, transparent: true, opacity: 0.96 });
+              const cell = new THREE.Mesh(cellGeo, mat);
+              cell.position.set((x - (GRID - 1) / 2) * 1.05, layer * 0.78 - 2.7, (z - (GRID - 1) / 2) * 1.05);
+              group.add(cell);
+              cells.push({ mesh: cell, cat, layer, baseY: cell.position.y });
+            }
+          }
+        }
+        // bounding volume wireframe
+        const bounds = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(GRID * 1.12 + 0.4, LAYERS * 0.78 + 0.4, GRID * 1.12 + 0.4)),
+          new THREE.LineDashedMaterial({ color: 0x7E93A8, dashSize: 0.35, gapSize: 0.22 })
+        );
+        bounds.computeLineDistances();
+        group.add(bounds);
+        // scanning plane
+        const plane = new THREE.Mesh(
+          new THREE.BoxGeometry(GRID * 1.15 + 0.8, 0.05, GRID * 1.15 + 0.8),
+          new THREE.MeshBasicMaterial({ color: 0x41688D, transparent: true, opacity: 0.32 })
+        );
+        group.add(plane);
+
+        attachOrbit(canvas, group);
+        group.rotation.set(0.32, 0.6, 0);
+
+        let depth = 8, compressed = false, compressT = 0;
+        function applyDepth() {
+          const planeY = (depth - 1) * 0.78 - 2.7;
+          plane.position.y = planeY;
+          depthValue.textContent = String(depth).padStart(2, '0');
+          depthSlider.closest('.tomo-panel').querySelector('.depth-row strong').innerHTML = `<span id="depthValue">${String(depth).padStart(2, '0')}</span> / Layer ${depth} of 8`;
+          cells.forEach(c => {
+            const visibleByDepth = c.layer <= depth - 1;
+            const visibleByCat = categories[c.cat].show;
+            let targetOpacity = visibleByCat ? (visibleByDepth ? 0.96 : 0.07) : 0;
+            if (compressed && c.cat === 3) targetOpacity = 0;
+            c.mesh.material.opacity += (targetOpacity - c.mesh.material.opacity) * 0.35;
+            c.mesh.visible = c.mesh.material.opacity > 0.03;
+          });
+          bounds.material.opacity = 1;
+        }
+        depthSlider.addEventListener('input', () => { depth = parseInt(depthSlider.value, 10); applyDepth(); });
+        legendWrap.addEventListener('change', e => {
+          const idx = parseInt(e.target.dataset.cat, 10);
+          categories[idx].show = e.target.checked; applyDepth();
+        });
+        compressBtn.addEventListener('click', () => {
+          compressed = !compressed;
+          compressBtn.textContent = compressed ? 'Restore volume' : 'Compress volume — remove redundant cells';
+          applyDepth();
+        });
+
+        function resize() {
+          const parent = canvas.parentElement;
+          renderer.setSize(parent.clientWidth, parent.clientHeight, false);
+          camera.aspect = parent.clientWidth / parent.clientHeight; camera.updateProjectionMatrix();
+        }
+        resize(); window.addEventListener('resize', resize);
+
+        function frame(now) {
+          requestAnimationFrame(frame);
+          if (!compressed) group.rotation.y += 0.0016;
+          cells.forEach(c => {
+            if (compressed && c.cat !== 3) {
+              // designated cells reorganise inward
+              const k = 0.82 + 0.05 * Math.sin(now * 0.001 + c.layer);
+              c.mesh.scale.x += (k - c.mesh.scale.x) * 0.05;
+              c.mesh.scale.z += (k - c.mesh.scale.z) * 0.05;
+            }
+          });
+          applyDepth();
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(frame);
+      } catch (err) {
+        canvas.parentElement.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:auto 16px 48px 16px;font-size:12px;color:#5E6B7C;">WebGL unavailable in this browser.</p>');
+      }
+    }).catch(() => {
+      canvas.parentElement.insertAdjacentHTML('beforeend', '<p style="position:absolute;inset:auto 16px 48px 16px;font-size:12px;color:#5E6B7C;">3D engine failed to load.</p>');
+    });
+  }
+
+  /* =============================================================
+     04 · SEMANTIC TOPOLOGY
+     ============================================================= */
+  function initTopology() {
+    const svg = document.getElementById('topologySvg');
+    if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    // 5 essential + 3 secondary nodes
+    const nodes = [
+      { id: 'auth', label: 'Authentication', x: 120, y: 90, essential: true },
+      { id: 'order', label: 'Execution order', x: 120, y: 290, essential: true },
+      { id: 'report', label: 'Reporting service', x: 400, y: 190, essential: true },
+      { id: 'tls', label: 'Strict TLS', x: 680, y: 90, essential: true },
+      { id: 'http401', label: 'HTTP 401', x: 680, y: 290, essential: true },
+      { id: 'marketing', label: 'Marketing notes', x: 400, y: 40, essential: false },
+      { id: 'palette', label: 'Colour palette', x: 180, y: 185, essential: false },
+      { id: 'campaign', label: 'Campaign copy', x: 620, y: 185, essential: false }
+    ];
+    const edges = [
+      { a: 'auth', b: 'report', essential: true },
+      { a: 'order', b: 'report', essential: true },
+      { a: 'report', b: 'tls', essential: true },
+      { a: 'report', b: 'http401', essential: true },
+      { a: 'auth', b: 'http401', essential: true },
+      { a: 'palette', b: 'report', essential: false },
+      { a: 'marketing', b: 'campaign', essential: false },
+      { a: 'campaign', b: 'report', essential: false }
+    ];
+    const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+    svg.innerHTML = '';
+    const edgeEls = edges.map(e => {
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', byId[e.a].x); line.setAttribute('y1', byId[e.a].y);
+      line.setAttribute('x2', byId[e.b].x); line.setAttribute('y2', byId[e.b].y);
+      line.setAttribute('stroke', e.essential ? '#41688D' : '#C5C3B8');
+      line.setAttribute('stroke-width', e.essential ? '2.4' : '1.6');
+      line.setAttribute('stroke-dasharray', e.essential ? 'none' : '5 5');
+      line.style.transition = 'all 0.6s ease';
+      svg.appendChild(line);
+      return { line, essential: e.essential };
+    });
+    const nodeEls = nodes.map(n => {
+      const g = document.createElementNS(NS, 'g');
+      g.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      const circle = document.createElementNS(NS, 'circle');
+      circle.setAttribute('cx', n.x); circle.setAttribute('cy', n.y); circle.setAttribute('r', n.essential ? 30 : 22);
+      circle.setAttribute('fill', n.essential ? '#EDF2F8' : '#F4F4F0');
+      circle.setAttribute('stroke', n.essential ? '#41688D' : '#B9B7AC');
+      circle.setAttribute('stroke-width', '1.6');
+      const text = document.createElementNS(NS, 'text');
+      text.setAttribute('x', n.x); text.setAttribute('y', n.y + 4);
+      text.setAttribute('text-anchor', 'middle');
+      text.setAttribute('font-size', n.essential ? '10.5' : '9');
+      text.setAttribute('fill', '#2E2F35');
+      text.setAttribute('font-family', 'Lexend, sans-serif');
+      text.textContent = n.label;
+      g.appendChild(circle); g.appendChild(text); svg.appendChild(g);
+      return { g, node: n };
+    });
+    const entEl = document.getElementById('tstatEntities');
+    const relEl = document.getElementById('tstatRelationships');
+    const noteEl = document.getElementById('topologyNote');
+
+    function setMode(mode) {
+      document.querySelectorAll('#topology .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === mode);
+        b.classList.toggle('invalid-mode', mode === 'invalid');
+      });
+      nodeEls.forEach(({ g, node }) => {
+        if (node.essential) {
+          g.style.opacity = '1'; g.style.transform = 'translate(0,0)';
+        } else if (mode === 'original') {
+          g.style.opacity = '1'; g.style.transform = 'translate(0,0)';
+        } else {
+          const dir = node.y < 100 ? -1 : (node.y > 250 ? 1 : (node.x < 450 ? -1 : 1));
+          g.style.opacity = '0.18';
+          g.style.transform = `translate(${dir * 46}px, ${dir * 30}px)`;
+        }
+      });
+      edgeEls.forEach(({ line, essential }, i) => {
+        if (essential) {
+          const broken = (mode === 'invalid' && i === 4); // auth → http401 breaks
+          line.setAttribute('stroke', broken ? '#A3553F' : '#41688D');
+          line.setAttribute('stroke-dasharray', broken ? '7 6' : 'none');
+          line.setAttribute('stroke-width', broken ? '2.4' : '2.4');
+          line.style.opacity = broken ? '0.9' : '1';
+        } else {
+          line.style.opacity = mode === 'original' ? '1' : '0.12';
+        }
+      });
+      if (mode === 'original') {
+        entEl.textContent = '8 / 8'; relEl.textContent = '8 / 8'; entEl.classList.remove('bad'); relEl.classList.remove('bad');
+        noteEl.textContent = 'Full representation. Essential and secondary information remain present.';
+      } else if (mode === 'compressed') {
+        entEl.textContent = '5 / 5'; relEl.textContent = '5 / 5'; entEl.classList.remove('bad'); relEl.classList.remove('bad');
+        noteEl.textContent = 'Secondary representation has been removed while the illustrated essential relationships remain intact.';
+      } else {
+        entEl.textContent = '5 / 5'; relEl.textContent = '4 / 5'; entEl.classList.remove('bad'); relEl.classList.add('bad');
+        noteEl.textContent = 'INVALID POLICY — the Authentication → HTTP 401 dependency was severed. The affected computational requirement cannot be guaranteed.';
+      }
+    }
+    document.querySelectorAll('#topology .seg-btn').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    setMode('compressed');
+  }
+
+  /* =============================================================
+     05 · OPERATING FRONTIER
+     ============================================================= */
+  const workloadCurves = [
+    { name: 'General language', x0: 58, k: 0.115, note: 'Tolerance for linguistic restructuring' },
+    { name: 'Software engineering', x0: 42, k: 0.095, note: 'Sensitivity to identifiers and dependencies' },
+    { name: 'Mathematical reasoning', x0: 38, k: 0.085, note: 'Preservation of operators and precision' },
+    { name: 'Contract analysis', x0: 33, k: 0.10, note: 'Sensitivity to clauses and exceptions' },
+    { name: 'Research documents', x0: 47, k: 0.10, note: 'Preservation of evidence and attribution' }
+  ];
+  function initFrontier() {
+    const svg = document.getElementById('frontierSvg');
+    if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = 640, H = 380, PAD = { l: 46, r: 14, t: 22, b: 42 };
+    const plotW = W - PAD.l - PAD.r, plotH = H - PAD.t - PAD.b;
+    const sx = v => PAD.l + (v / 90) * plotW;
+    const sy = v => PAD.t + (1 - v / 100) * plotH;
+    let active = 0;
+
+    function fidelity(x, c) { return 100 / (1 + Math.exp((x - c.x0) / (c.k * 10))); }
+
+    function render() {
+      const c = workloadCurves[active];
+      svg.innerHTML = '';
+      // gridlines
+      [0, 20, 40, 60, 80, 100].forEach(v => {
+        const line = document.createElementNS(NS, 'line');
+        line.setAttribute('x1', PAD.l); line.setAttribute('x2', W - PAD.r);
+        line.setAttribute('y1', sy(v)); line.setAttribute('y2', sy(v));
+        line.setAttribute('stroke', '#242B33'); line.setAttribute('stroke-dasharray', '3 5');
+        svg.appendChild(line);
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', PAD.l - 8); t.setAttribute('y', sy(v) + 4); t.setAttribute('text-anchor', 'end');
+        t.setAttribute('fill', '#5B6572'); t.setAttribute('font-size', '10'); t.setAttribute('font-family', 'JetBrains Mono');
+        t.textContent = v; svg.appendChild(t);
+      });
+      for (let x = 0; x <= 90; x += 15) {
+        const t = document.createElementNS(NS, 'text');
+        t.setAttribute('x', sx(x)); t.setAttribute('y', H - PAD.b + 18); t.setAttribute('text-anchor', 'middle');
+        t.setAttribute('fill', '#5B6572'); t.setAttribute('font-size', '10'); t.setAttribute('font-family', 'JetBrains Mono');
+        t.textContent = x + '%'; svg.appendChild(t);
+      }
+      // threshold line at 90
+      const th = document.createElementNS(NS, 'line');
+      th.setAttribute('x1', PAD.l); th.setAttribute('x2', W - PAD.r);
+      th.setAttribute('y1', sy(90)); th.setAttribute('y2', sy(90));
+      th.setAttribute('stroke', '#B29B76'); th.setAttribute('stroke-dasharray', '6 5'); th.setAttribute('stroke-width', '1.6');
+      svg.appendChild(th);
+      const thText = document.createElementNS(NS, 'text');
+      thText.setAttribute('x', W - PAD.r - 4); thText.setAttribute('y', sy(90) - 6); thText.setAttribute('text-anchor', 'end');
+      thText.setAttribute('fill', '#D9C08A'); thText.setAttribute('font-size', '10'); thText.setAttribute('font-family', 'JetBrains Mono');
+      thText.textContent = 'Illustrative threshold'; svg.appendChild(thText);
+      // curve
+      let d = '';
+      for (let x = 0; x <= 88; x += 2) {
+        d += (x === 0 ? 'M' : 'L') + sx(x).toFixed(1) + ' ' + sy(fidelity(x, c)).toFixed(1) + ' ';
+      }
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d); path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#8CC4A0'); path.setAttribute('stroke-width', '2.6');
+      svg.appendChild(path);
+      // marker
+      const mx = parseInt(document.getElementById('frontierSlider').value, 10);
+      const my = fidelity(mx, c);
+      const vline = document.createElementNS(NS, 'line');
+      vline.setAttribute('x1', sx(mx)); vline.setAttribute('x2', sx(mx));
+      vline.setAttribute('y1', sy(0)); vline.setAttribute('y2', sy(my));
+      vline.setAttribute('stroke', '#E8ECF1'); vline.setAttribute('stroke-dasharray', '3 4'); vline.setAttribute('opacity', '0.55');
+      svg.appendChild(vline);
+      const dot = document.createElementNS(NS, 'circle');
+      dot.setAttribute('cx', sx(mx)); dot.setAttribute('cy', sy(my)); dot.setAttribute('r', '6');
+      dot.setAttribute('fill', '#FFFFFF'); dot.setAttribute('stroke', '#41688D'); dot.setAttribute('stroke-width', '2.4');
+      svg.appendChild(dot);
+      // axis labels
+      const yLabel = document.createElementNS(NS, 'text');
+      yLabel.setAttribute('transform', `translate(14 ${PAD.t + plotH / 2}) rotate(-90)`);
+      yLabel.setAttribute('text-anchor', 'middle'); yLabel.setAttribute('fill', '#77808D'); yLabel.setAttribute('font-size', '10');
+      yLabel.textContent = 'Preservation score'; svg.appendChild(yLabel);
+      const xLabel = document.createElementNS(NS, 'text');
+      xLabel.setAttribute('x', PAD.l + plotW / 2); xLabel.setAttribute('y', H - 6); xLabel.setAttribute('text-anchor', 'middle');
+      xLabel.setAttribute('fill', '#77808D'); xLabel.setAttribute('font-size', '10');
+      xLabel.textContent = 'Representation reduction'; svg.appendChild(xLabel);
+      // readouts
+      document.getElementById('fIntensity').textContent = mx;
+      document.getElementById('fFidelity').textContent = my.toFixed(1);
+      document.getElementById('fSliderLabel').textContent = mx + '%';
+      const status = document.getElementById('fStatus');
+      if (my >= 90) { status.textContent = 'Within threshold'; status.className = 'status-pill status-ok'; }
+      else if (my >= 72) { status.textContent = 'Near threshold'; status.className = 'status-pill status-warn'; }
+      else { status.textContent = 'Below threshold'; status.className = 'status-pill status-bad'; }
+    }
+    const chipsWrap = document.getElementById('workloadChips');
+    chipsWrap.innerHTML = workloadCurves.map((c, i) => `<button class="wl-chip${i === 0 ? ' active' : ''}" data-i="${i}" title="${c.note}">${c.name}</button>`).join('');
+    chipsWrap.addEventListener('click', e => {
+      const b = e.target.closest('.wl-chip'); if (!b) return;
+      active = parseInt(b.dataset.i, 10);
+      chipsWrap.querySelectorAll('.wl-chip').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    });
+    document.getElementById('frontierSlider').addEventListener('input', render);
+    render();
+  }
+
+  /* =============================================================
+     06 · WATERFALL
+     ============================================================= */
+  function initWaterfall() {
+    const svg = document.getElementById('waterfallSvg');
+    const tooltip = document.getElementById('waterfallTooltip');
+    if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const SCALE = 0.022, BASE = 285;
+    const y = v => BASE - v * SCALE;
+    const bars = [
+      { label: 'Source', from: 0, to: 10000, color: '#41688D', tip: '<strong>Source</strong>10,000 tokens of raw technical documentation.' },
+      { label: 'Repeated', from: 8200, to: 10000, color: '#A9BCD0', tip: '<strong>Repeated material</strong>“The system must authenticate… The system must log…” → “The system must authenticate and log…”' },
+      { label: 'Structure', from: 7000, to: 8200, color: '#A9BCD0', tip: '<strong>Structural overhead</strong>Headings, boilerplate and scaffolding reorganised into compact syntax.' },
+      { label: 'Relevance', from: 6100, to: 7000, color: '#A9BCD0', tip: '<strong>Relevance filtering</strong>Marketing material and unrelated sections removed from the technical context.' },
+      { label: 'Wording', from: 5500, to: 6100, color: '#A9BCD0', tip: '<strong>Equivalent phrasing</strong>“Authentication failures must result in an HTTP 401 response” → “Authentication failure → HTTP 401”.' },
+      { label: 'Result', from: 0, to: 5500, color: '#748F80', tip: '<strong>Result</strong>5,500 tokens. All designated requirements retained.' }
+    ];
+    const W = 760, barW = 72, gap = (W - 60 - bars.length * barW) / (bars.length - 1);
+    svg.innerHTML = '';
+    // baseline
+    const base = document.createElementNS(NS, 'line');
+    base.setAttribute('x1', 30); base.setAttribute('x2', W - 20); base.setAttribute('y1', BASE); base.setAttribute('y2', BASE);
+    base.setAttribute('stroke', '#D8D6CC'); svg.appendChild(base);
+    // cumulative dashed connectors
+    let cum = 10000;
+    const connectors = [[0, 10000], [1, 8200], [2, 7000], [3, 6100], [4, 5500]];
+    connectors.forEach(([i, level]) => {
+      const x1 = 30 + i * (barW + gap) + barW;
+      const x2 = 30 + (i + 1) * (barW + gap);
+      const ln = document.createElementNS(NS, 'line');
+      ln.setAttribute('x1', x1); ln.setAttribute('x2', x2); ln.setAttribute('y1', y(level)); ln.setAttribute('y2', y(level));
+      ln.setAttribute('stroke', '#C9C7BC'); ln.setAttribute('stroke-dasharray', '4 4'); svg.appendChild(ln);
+    });
+    bars.forEach((b, i) => {
+      const x = 30 + i * (barW + gap);
+      const top = y(b.to), h = (b.to - b.from) * SCALE;
+      const rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('x', x); rect.setAttribute('y', top);
+      rect.setAttribute('width', barW); rect.setAttribute('height', Math.max(h, 2));
+      rect.setAttribute('rx', 3); rect.setAttribute('fill', b.color);
+      rect.setAttribute('tabindex', '0'); rect.style.cursor = 'pointer'; rect.style.opacity = '0';
+      rect.style.transformOrigin = `${x + barW / 2}px ${BASE}px`;
+      rect.style.transform = 'scaleY(0)'; rect.style.transition = 'transform 0.6s ease, opacity 0.4s ease';
+      rect.dataset.tip = b.tip;
+      svg.appendChild(rect);
+      const val = document.createElementNS(NS, 'text');
+      val.setAttribute('x', x + barW / 2); val.setAttribute('y', top - 8);
+      val.setAttribute('text-anchor', 'middle'); val.setAttribute('font-size', '12');
+      val.setAttribute('font-family', 'JetBrains Mono'); val.setAttribute('fill', '#3B3D44'); val.setAttribute('font-weight', '600');
+      val.textContent = i === 0 ? '10,000' : i === bars.length - 1 ? '5,500' : '−' + (b.to - b.from).toLocaleString();
+      val.style.opacity = '0'; val.style.transition = 'opacity 0.4s ease 0.3s';
+      svg.appendChild(val);
+      const lab = document.createElementNS(NS, 'text');
+      lab.setAttribute('x', x + barW / 2); lab.setAttribute('y', BASE + 18);
+      lab.setAttribute('text-anchor', 'middle'); lab.setAttribute('font-size', '11');
+      lab.setAttribute('fill', '#6E727B'); lab.setAttribute('font-family', 'Lexend');
+      lab.textContent = b.label; svg.appendChild(lab);
+      const show = () => { tooltip.innerHTML = b.tip; tooltip.style.opacity = '1'; tooltip.style.transform = 'translateY(0)';
+        const hostRect = svg.getBoundingClientRect();
+        tooltip.style.left = clamp((x / W) * hostRect.width - 20, 0, hostRect.width - 300) + 'px';
+        tooltip.style.top = (top - 20) + 'px'; };
+      const hide = () => { tooltip.style.opacity = '0'; tooltip.style.transform = 'translateY(6px)'; };
+      rect.addEventListener('mouseenter', show); rect.addEventListener('mouseleave', hide);
+      rect.addEventListener('focus', show); rect.addEventListener('blur', hide);
+      setTimeout(() => { rect.style.opacity = '1'; rect.style.transform = 'scaleY(1)'; val.style.opacity = '1'; }, 140 * i + 150);
+    });
+  }
+
+  /* =============================================================
+     07 · INFORMATION FINGERPRINT
+     ============================================================= */
+  const fpCategories = [
+    { name: 'Entities', color: '#557EAA' },
+    { name: 'Facts', color: '#748F80' },
+    { name: 'Constraints', color: '#8A7E9E' },
+    { name: 'Dependencies', color: '#B29B76' },
+    { name: 'Numerical values', color: '#3E4A5C' },
+    { name: 'Uncertainty', color: '#6F7F74' }
+  ];
+  let fpLossMode = false, fpActiveCat = -1;
+  function buildFingerprint(svgId, isCompressed) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const C = 130;
+    svg.innerHTML = '';
+    const rotor = document.createElementNS(NS, 'g');
+    rotor.setAttribute('class', 'fingerprint-rotor');
+    svg.appendChild(rotor);
+    // guide rings
+    [46, 74, 102].forEach(r => {
+      const ring = document.createElementNS(NS, 'circle');
+      ring.setAttribute('cx', C); ring.setAttribute('cy', C); ring.setAttribute('r', r);
+      ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', '#D8D5E2'); ring.setAttribute('stroke-width', '1');
+      rotor.appendChild(ring);
+    });
+    let seed = isCompressed ? 97 : 31;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    fpCategories.forEach((cat, ci) => {
+      const startAngle = ci * 60 - 90, endAngle = startAngle + 54;
+      for (let i = 0; i < 21; i++) {
+        const t = i / 20;
+        const angle = (startAngle + t * (endAngle - startAngle)) * Math.PI / 180;
+        const constraintLoss = fpLossMode && ci === 2 && isCompressed;
+        const maxLen = constraintLoss ? 16 : (34 + rand() * 26) * (isCompressed ? 0.86 : 1);
+        const r1 = 52, r2 = r1 + maxLen;
+        const line = document.createElementNS(NS, 'line');
+        line.setAttribute('x1', C + Math.cos(angle) * r1);
+        line.setAttribute('y1', C + Math.sin(angle) * r1);
+        line.setAttribute('x2', C + Math.cos(angle) * r2);
+        line.setAttribute('y2', C + Math.sin(angle) * r2);
+        line.setAttribute('stroke', constraintLoss ? '#A35555' : cat.color);
+        line.setAttribute('stroke-width', fpActiveCat === -1 || fpActiveCat === ci ? '2.1' : '0.7');
+        line.setAttribute('opacity', fpActiveCat === -1 || fpActiveCat === ci ? '0.95' : '0.18');
+        line.style.transition = 'opacity 0.3s, stroke-width 0.3s';
+        rotor.appendChild(line);
+      }
+    });
+    const core = document.createElementNS(NS, 'circle');
+    core.setAttribute('cx', C); core.setAttribute('cy', C); core.setAttribute('r', 40);
+    core.setAttribute('fill', '#FFFFFF'); core.setAttribute('stroke', '#C9C7D4');
+    svg.appendChild(core);
+    const label = document.createElementNS(NS, 'text');
+    label.setAttribute('x', C); label.setAttribute('y', C + 7); label.setAttribute('text-anchor', 'middle');
+    label.setAttribute('font-size', '22'); label.setAttribute('font-weight', '500');
+    label.setAttribute('font-family', 'Lexend'); label.setAttribute('fill', '#3B3D44');
+    label.textContent = isCompressed ? 'B' : 'A';
+    svg.appendChild(label);
+  }
+  function refreshFingerprints() {
+    buildFingerprint('fingerprintA', false);
+    buildFingerprint('fingerprintB', true);
+    const status = document.getElementById('fpStatus');
+    if (fpLossMode) {
+      status.textContent = 'The constraint category has been compromised, indicating a preservation failure.';
+      status.classList.add('bad');
+    } else {
+      status.textContent = fpActiveCat === -1 ? 'All illustrated information categories remain represented.' : `Inspecting: ${fpCategories[fpActiveCat].name} — corresponding segment highlighted in both representations.`;
+      status.classList.remove('bad');
+    }
+  }
+  function initFingerprint() {
+    const legend = document.getElementById('fpLegend');
+    if (!legend) return;
+    legend.innerHTML = fpCategories.map((c, i) => `<button class="fp-cat" data-i="${i}"><span class="dot" style="background:${c.color}"></span>${c.name}</button>`).join('');
+    legend.addEventListener('click', e => {
+      const b = e.target.closest('.fp-cat'); if (!b) return;
+      const i = parseInt(b.dataset.i, 10);
+      fpActiveCat = fpActiveCat === i ? -1 : i;
+      legend.querySelectorAll('.fp-cat').forEach(x => x.classList.toggle('active', parseInt(x.dataset.i, 10) === fpActiveCat));
+      refreshFingerprints();
+    });
+    document.querySelectorAll('#fingerprint .fp-mode button').forEach(b => b.addEventListener('click', () => {
+      fpLossMode = b.dataset.mode === 'loss';
+      document.querySelectorAll('#fingerprint .fp-mode button').forEach(x => x.classList.toggle('active', x === b));
+      refreshFingerprints();
+    }));
+    refreshFingerprints();
+  }
+
+  /* =============================================================
+     08 · COMPUTATIONAL LANDSCAPE (Three.js)
+     ============================================================= */
+  function initLandscape() {
+    const canvas = document.getElementById('landscapeCanvas');
+    if (!canvas) return;
+    loadThree().then(THREE => {
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
+        camera.position.set(11, 12, 15); camera.lookAt(0, 0.5, 0);
+        scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+
+        const group = new THREE.Group(); scene.add(group);
+        const SIZE = 14, SEGS = 46;
+        const geo = new THREE.PlaneGeometry(SIZE, SIZE, SEGS, SEGS);
+        geo.rotateX(-Math.PI / 2);
+        const pos = geo.attributes.position;
+        const baseY = [];
+        const heightFn = (x, z) => {
+          const d1 = Math.exp(-(((x + 3.4) ** 2) + ((z - 2.6) ** 2)) / 4.2) * 3.4;
+          const d2 = Math.exp(-(((x - 3.6) ** 2) + ((z + 2.2) ** 2)) / 3.1) * 4.1;
+          const d3 = Math.exp(-((x ** 2) + ((z + 4.6) ** 2)) / 2.4) * 1.6;
+          const bowl = (x * x + z * z) * 0.028;
+          return d1 + d2 + d3 + bowl - 1.1;
+        };
+        for (let i = 0; i < pos.count; i++) {
+          const x = pos.getX(i), z = pos.getZ(i);
+          baseY.push(heightFn(x, z));
+        }
+        const wire = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x41688D, wireframe: true, transparent: true, opacity: 0.85 }));
+        const solid = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xE4E8ED, roughness: 0.95, transparent: true, opacity: 0.35, side: THREE.DoubleSide }));
+        group.add(solid); group.add(wire);
+        // coordinate axes
+        const axisMat = new THREE.LineBasicMaterial({ color: 0xB9B7AC });
+        [[-9, 0, 0, 9, 0, 0], [0, -2.2, 0, 0, 5.4, 0], [0, 0, -9, 0, 0, 9]].forEach(a => {
+          const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0], a[1], a[2]), new THREE.Vector3(a[3], a[4], a[5])]);
+          group.add(new THREE.Line(g, axisMat));
+        });
+        // travelling marker
+        const marker = new THREE.Mesh(new THREE.SphereGeometry(0.28, 18, 18), new THREE.MeshStandardMaterial({ color: 0x557E6B, roughness: 0.5 }));
+        group.add(marker);
+
+        attachOrbit(canvas, group);
+        group.rotation.y = 0.6;
+
+        let rise = 0;
+        const markerPath = t => {
+          const x = -6.2 + t * 12.4;
+          const z = Math.sin(t * Math.PI * 1.6) * 3.4;
+          return { x, z, y: heightFn(x, z) * rise + 0.3 };
+        };
+
+        function resize() {
+          const parent = canvas.parentElement;
+          renderer.setSize(parent.clientWidth, parent.clientHeight, false);
+          camera.aspect = parent.clientWidth / parent.clientHeight; camera.updateProjectionMatrix();
+        }
+        resize(); window.addEventListener('resize', resize);
+
+        function frame(now) {
+          requestAnimationFrame(frame);
+          if (rise < 1) rise = Math.min(1, rise + 0.006);
+          for (let i = 0; i < pos.count; i++) pos.setY(i, baseY[i] * easeInOut(rise));
+          pos.needsUpdate = true;
+          const t = (now * 0.00009) % 1;
+          const mp = markerPath(t);
+          marker.position.set(mp.x, mp.y, mp.z);
+          group.rotation.y += 0.0012;
+          renderer.render(scene, camera);
+        }
+        requestAnimationFrame(frame);
+      } catch (err) {
+        canvas.parentElement.insertAdjacentHTML('beforeend', '<p style="position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:12px;color:#8B8F97;">WebGL unavailable in this browser.</p>');
+      }
+    }).catch(() => {});
+  }
+
+  /* =============================================================
+     09 · SEMANTIC TRANSFORMATION MICROSCOPE
+     ============================================================= */
+  function initMicroscope() {
+    const tabs = document.querySelectorAll('#microscope .micro-tab');
+    if (!tabs.length) return;
+    const views = { sentence: document.getElementById('view-sentence'), phrase: document.getElementById('view-phrase'), information: document.getElementById('view-information') };
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.toggle('active', t === tab));
+      Object.entries(views).forEach(([k, el]) => { el.style.display = k === tab.dataset.level ? 'block' : 'none'; });
+    }));
+    const btn = document.getElementById('microReconstruct');
+    const out = document.getElementById('microFinal');
+    btn.addEventListener('click', () => { out.classList.toggle('show'); btn.textContent = out.classList.contains('show') ? 'Hide reconstruction' : 'Reconstruct from designated units'; });
+  }
+
+  /* =============================================================
+     10 · DOCUMENT ATLAS
+     ============================================================= */
+  const atlasPagesData = [
+    { contributes: [0] }, { contributes: [1] }, { contributes: [0, 2] }, { contributes: [0] },
+    { contributes: [2] }, { contributes: [] },  { contributes: [1] },    { contributes: [0] },
+    { contributes: [2] }, { contributes: [1] }, { contributes: [0, 2] }, { contributes: [] }
+  ];
+  const atlasReps = [
+    { title: 'Representation 01 — Operations', lines: ['#748F80','#748F80','#8A7E9E','#D8DDE4'], pages: [0, 2, 3, 7, 10], excerpt: 'Page 03 — “Reporting tasks over 30 seconds execute in the background worker.” · Page 11 — “Background processing is mandatory for rollup jobs.”' },
+    { title: 'Representation 02 — Data & Security', lines: ['#8A7E9E','#B29B76','#748F80','#D8DDE4'], pages: [1, 4, 6, 9], excerpt: 'Page 01 — “PostgreSQL is the required system of record.” · Page 04 — “Strict TLS is mandatory for all connections.”' },
+    { title: 'Representation 03 — Constraints', lines: ['#B29B76','#748F80','#8A7E9E','#D8DDE4'], pages: [2, 4, 8, 10], excerpt: 'Page 08 — “Approved budget is $800; the $500 estimate is superseded.” · Page 11 — “HTTP 401 on authentication failure.”' }
+  ];
+  function initAtlas() {
+    const pagesWrap = document.getElementById('atlasPages');
+    const repsWrap = document.getElementById('atlasReps');
+    const excerpt = document.getElementById('atlasExcerpt');
+    if (!pagesWrap) return;
+    // deterministic mini-document lines
+    let seed = 7; const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    pagesWrap.innerHTML = atlasPagesData.map((p, i) => {
+      const lines = Array.from({ length: 9 }, () => {
+        const r = rand();
+        const cls = r < 0.16 ? 'facts' : r < 0.30 ? 'deps' : r < 0.42 ? 'constr' : '';
+        return `<div class="mini-line ${cls}" style="width:${55 + rand() * 45}%"></div>`;
+      }).join('');
+      return `<div class="atlas-page" data-page="${i}"><div class="atlas-page-num">${String(i + 1).padStart(2, '0')}</div><div class="mini-lines">${lines}</div></div>`;
+    }).join('');
+    repsWrap.innerHTML = atlasReps.map((r, i) => `
+      <button class="rep-card" data-rep="${i}" style="text-align:left;">
+        <h6>${r.title}</h6>
+        <div class="rep-lines">${r.lines.map(c => `<div class="rep-line" style="background:${c}; width:${60 + i * 9 + rand() * 30}%"></div>`).join('')}</div>
+        <span style="font-family:var(--font-mono); font-size:10px; color:#6E88A6;">SOURCES: ${r.pages.map(p => String(p + 1).padStart(2, '0')).join(' · ')}</span>
+      </button>`).join('');
+    const pageEls = [...pagesWrap.querySelectorAll('.atlas-page')];
+    repsWrap.addEventListener('click', e => {
+      const card = e.target.closest('.rep-card'); if (!card) return;
+      const rep = atlasReps[parseInt(card.dataset.rep, 10)];
+      repsWrap.querySelectorAll('.rep-card').forEach(c => c.classList.toggle('selected', c === card));
+      pageEls.forEach(el => el.classList.toggle('highlighted', rep.pages.includes(parseInt(el.dataset.page, 10))));
+      excerpt.innerHTML = `<strong>Source trace — ${rep.title.split('—')[0].trim()}</strong>${rep.excerpt}`;
+    });
+  }
+
+  /* =============================================================
+     11 · STRESS-TESTING MATRIX
+     ============================================================= */
+  const stressRows = ['Language', 'Code', 'Mathematics', 'Contracts', 'Research', 'Operations'];
+  const stressCols = ['10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%'];
+  const stressMatrix = [
+    [0,0,0,0,0,0,0,1],
+    [0,0,0,0,0,1,2,2],
+    [0,0,0,0,1,2,2,2],
+    [0,0,0,1,2,2,2,2],
+    [0,0,0,0,0,1,2,2],
+    [0,0,0,0,0,0,1,2]
+  ];
+  const cellClass = ['cell-ok', 'cell-review', 'cell-bad'];
+  const cellLabel = ['Accepted', 'Review required', 'Insufficient'];
+  function initStress() {
+    const grid = document.getElementById('stressGrid');
+    const rowsEl = document.getElementById('stressRows');
+    const colsEl = document.getElementById('stressCols');
+    const report = document.getElementById('stressReport');
+    if (!grid) return;
+    rowsEl.innerHTML = stressRows.map(r => `<span>${r}</span>`).join('');
+    colsEl.innerHTML = '<span></span>' + stressCols.map(c => `<span>${c}</span>`).join('');
+    grid.innerHTML = '';
+    const cells = [];
+    stressRows.forEach((row, ri) => {
+      stressCols.forEach((col, ci) => {
+        const status = stressMatrix[ri][ci];
+        const cell = document.createElement('button');
+        cell.className = `stress-cell ${cellClass[status]}`;
+        cell.setAttribute('aria-label', `${row} at ${col}: ${cellLabel[status]}`);
+        cell.addEventListener('click', () => {
+          grid.querySelectorAll('.stress-cell').forEach(c => c.classList.remove('selected'));
+          cell.classList.add('selected');
+          const decision = status === 0
+            ? 'All designated requirements retained within tolerance. Cleared for computational use.'
+            : status === 1
+              ? 'One or more designated requirements ambiguous after transformation. Human review required before use.'
+              : 'Preservation failure — designated requirement(s) lost or altered. Compression rejected at this intensity.';
+          report.innerHTML = `<h6>Evaluation report — ${row} · ${col} reduction</h6>
+            <dl>
+              <dt>Input</dt><dd>${row} passage · ${col} reduction target · synthetic scenario</dd>
+              <dt>Transformation</dt><dd>Semantic consolidation pass 02 with constraint validation</dd>
+              <dt>Criteria</dt><dd>Designated ${row.toLowerCase()} requirements preserved · dependencies intact</dd>
+              <dt>Decision</dt><dd><strong style="color:${status === 0 ? '#8CC4A0' : status === 1 ? '#D9C08A' : '#E0927A'}">${cellLabel[status].toUpperCase()}</strong> — ${decision}</dd>
+            </dl>`;
+        });
+        grid.appendChild(cell); cells.push(cell);
+      });
+    });
+    // sequential reveal as the experiment "runs"
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        cells.forEach((cell, i) => setTimeout(() => cell.classList.add('revealed'), 34 * i));
+        observer.disconnect();
+      }
+    }, { threshold: 0.2 });
+    observer.observe(grid);
+  }
+
+  /* =============================================================
+     12 · ENTROPY
+     ============================================================= */
+  function initEntropy() {
+    const slider = document.getElementById('entropySlider');
+    if (!slider) return;
+    const barsWrap = document.getElementById('entropyBars');
+    const entropyValue = document.getElementById('entropyValue');
+    const entropyTop = document.getElementById('entropyTop');
+    const symbols = ['A', 'B', 'C', 'D'];
+    barsWrap.innerHTML = symbols.map((s, i) => `
+      <div class="e-bar-col">
+        <div class="e-bar-pct" id="pct${i}">70%</div>
+        <div class="e-bar${i > 0 ? ' cold' : ''}" id="bar${i}" style="height:120px"></div>
+        <div class="e-bar-label">${s}</div>
+      </div>`).join('');
+    function update() {
+      const pA = parseInt(slider.value, 10) / 100;
+      const q = (1 - pA) / 3;
+      const log2 = v => Math.log2(v);
+      const H = -(pA * log2(pA) + 3 * q * log2(q));
+      entropyValue.textContent = H.toFixed(3);
+      entropyTop.textContent = Math.round(pA * 100);
+      const vals = [pA, q, q, q];
+      vals.forEach((v, i) => {
+        document.getElementById('bar' + i).style.height = Math.round(v * 150) + 'px';
+        document.getElementById('pct' + i).textContent = (v * 100).toFixed(1) + '%';
+      });
+    }
+    slider.addEventListener('input', update);
+    update();
+  }
+
+  /* =============================================================
+     13 · CINEMATIC FOLDING
+     ============================================================= */
+  function initFolding() {
+    const stage = document.getElementById('foldingStage');
+    if (!stage) return;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { stage.dataset.state = entry.isIntersecting ? 'folded' : 'open'; });
+    }, { threshold: 0.45 });
+    observer.observe(stage);
+  }
+
+  /* =============================================================
+     14 · COMPRESSION STUDIO
+     ============================================================= */
+  function initStudio() {
+    // Workspace tabs
+    const tabs = document.querySelectorAll('#wsTabs .ws-tab');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.toggle('active', t === tab));
+      document.querySelectorAll('.ws-pane').forEach(p => p.classList.toggle('active', p.id === tab.dataset.pane));
+    }));
+    // Token inspector
+    const tokenSource = 'Authenticate all incoming requests before processing. Authentication failure → HTTP 401.';
+    const tokens = tokenSource.split(/(\s+|(?=[.→])|(?<=[.→]))/).filter(t => t && t.trim());
+    document.getElementById('tokenChips').innerHTML = tokens.map((t, i) =>
+      `<span class="token-chip${/[.→]/.test(t) ? ' punct' : ''}" title="Token ${i + 1}">${t.replace('<', '&lt;')}</span>`).join('');
+    // Source editor analysis
+    const analyseBtn = document.getElementById('wsAnalyse');
+    const sourceText = document.getElementById('wsSourceText');
+    const resultBox = document.getElementById('wsSourceResult');
+    const resultText = document.getElementById('wsSourceResultText');
+    analyseBtn.addEventListener('click', () => {
+      analyseBtn.disabled = true; analyseBtn.textContent = 'Analysing…';
+      setTimeout(() => {
+        const raw = sourceText.value.trim();
+        resultText.textContent = raw.toLowerCase().includes('401')
+          ? 'Authenticate all incoming requests before processing. Authentication failure → HTTP 401.'
+          : 'Representation generated — designated requirements retained (illustrative).';
+        resultBox.classList.add('show');
+        analyseBtn.disabled = false; analyseBtn.textContent = 'Analyse representation';
+      }, 650);
+    });
+    document.getElementById('wsLoadExample').addEventListener('click', () => {
+      sourceText.value = 'The supplier must deliver 1,000 units within 30 days of receiving written approval, unless a force majeure event prevents delivery.';
+    });
+    // Compression comparison
+    const strategies = [
+      { name: 'Aggressive', text: 'Authenticate requests → 401 on failure.', retained: '2 / 3 requirements', cls: '' },
+      { name: 'Balanced', text: 'Authenticate all incoming requests before processing. Authentication failure → HTTP 401.', retained: '3 / 3 requirements', cls: 'selected' },
+      { name: 'Conservative', text: 'The proposed system must ensure that all incoming requests are authenticated before being processed. Authentication failures must result in an HTTP 401 response.', retained: '3 / 3 requirements · minimal reduction', cls: '' }
+    ];
+    const grid = document.getElementById('comparisonGrid');
+    grid.innerHTML = strategies.map((s, i) => `
+      <button class="compare-card ${s.cls}" data-i="${i}">
+        <h6>${s.name}</h6><p>${s.text}</p><span>${s.retained}</span>
+      </button>`).join('');
+    grid.addEventListener('click', e => {
+      const card = e.target.closest('.compare-card'); if (!card) return;
+      grid.querySelectorAll('.compare-card').forEach(c => c.classList.toggle('selected', c === card));
+    });
+    // Export
+    const exportObj = {
+      tool: 'DSRT AI — Compression Studio',
+      mode: 'demonstration',
+      source_excerpt: 'The proposed system must ensure that all incoming requests are authenticated…',
+      representation: 'Authenticate all incoming requests before processing. Authentication failure → HTTP 401.',
+      designated_requirements: [
+        { id: 'REQ-01', text: 'Mandatory authentication', status: 'preserved' },
+        { id: 'REQ-02', text: 'Execution ordering', status: 'preserved' },
+        { id: 'REQ-03', text: 'Exact HTTP response code', status: 'preserved' }
+      ],
+      consolidated: ['Redundant linguistic framing'],
+      illustrative_fidelity: 0.947,
+      notice: 'Synthetic demonstration. Not measured Noitra V4 output.'
+    };
+    const exportJson = JSON.stringify(exportObj, null, 2);
+    document.getElementById('wsExportPreview').textContent = exportJson;
+    document.getElementById('wsCopyJson').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(exportJson); document.getElementById('wsCopyJson').textContent = 'Copied ✓'; }
+      catch (e) { document.getElementById('wsCopyJson').textContent = 'Clipboard unavailable'; }
+      setTimeout(() => { document.getElementById('wsCopyJson').textContent = 'Copy JSON'; }, 1600);
+    });
+    document.getElementById('wsDownloadJson').addEventListener('click', () => {
+      const blob = new Blob([exportJson], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'dsrt-compression-record.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  /* =============================================================
+     16 · TOPICS GRID
+     ============================================================= */
+  const topics = [
+    ['Tokenizer-aware compression', 'Why the same representation may have different token costs across models — and how compression targets differ per tokenizer.'],
+    ['Semantic equivalence', 'Distinguishing equivalent meaning from identical wording, and why preservation targets meaning, not phrasing.'],
+    ['Information granularity', 'Selecting the appropriate level of representation: document, paragraph, sentence, phrase or information unit.'],
+    ['Compression reversibility', 'Distinguishing reconstructable information from irreversible transformations — and when reversibility matters.'],
+    ['Cross-lingual compression', 'Differences in representation across languages, scripts and tokenizers.'],
+    ['Compression stability', 'Whether repeated transformations introduce cumulative information loss across successive passes.'],
+    ['Semantic drift', 'How successive transformations may gradually change meaning — and how drift is bounded and measured.'],
+    ['Model-dependent interpretation', 'Why different models may interpret compressed representations differently.'],
+    ['Preservation under uncertainty', 'Maintaining qualifications, probabilities and ambiguous statements without false precision.'],
+    ['Compression overhead', 'Determining when transformation expenditure outweighs its representational benefit.'],
+    ['Information recoverability', 'Recovering original information when additional detail becomes necessary for a downstream task.'],
+    ['Compression boundaries', 'Identifying situations where compression should be restricted or bypassed entirely.']
+  ];
+  function initTopics() {
+    const grid = document.getElementById('topicsGrid');
+    if (!grid) return;
+    grid.innerHTML = topics.map(([title, desc], i) => `
+      <div class="topic-card"><div class="topic-num">${String(i + 1).padStart(2, '0')} / 12</div><h5>${title}</h5><p>${desc}</p></div>`).join('');
+  }
+
+  /* =============================================================
+     SUB NAVIGATION — scroll spy
+     ============================================================= */
+  function initSubNav() {
+    const links = document.querySelectorAll('.sub-nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    const setActive = id => links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting && entry.intersectionRatio > 0.15) setActive(entry.target.id); });
+    }, { threshold: [0.15, 0.3] });
+    sections.forEach(s => observer.observe(s));
+    links.forEach(link => link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+  }
+
+  /* =============================================================
+     INITIALISE
+     ============================================================= */
+  window.addEventListener('DOMContentLoaded', () => {
+    initSculpture();
+    initCorrespondence();
+    initTomography();
+    initTopology();
+    initFrontier();
+    initWaterfall();
+    initFingerprint();
+    initLandscape();
+    initMicroscope();
+    initAtlas();
+    initStress();
+    initEntropy();
+    initFolding();
+    initStudio();
+    initTopics();
+    initSubNav();
+  });
+  window.addEventListener('resize', () => { /* canvases self-resize via their own handlers */ });
+  </script>
+</body>
+</html>
